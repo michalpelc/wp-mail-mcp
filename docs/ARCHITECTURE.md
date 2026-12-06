@@ -53,8 +53,8 @@ sequenceDiagram
   O->>B: Browser approval request
   B->>B: Validate signature, session, proof and files
   B->>R: Atomic single-use claim
-  B->>W: SMTP submission; attempt Sent copy
-  B-->>O: Delivery status; best-effort close after success
+  B->>W: SMTP submission and Sent copy attempt
+  B-->>O: Delivery status and best-effort close after success
   C->>B: Read delivery status
 ```
 
