@@ -6,6 +6,7 @@ UIDVALIDITY. Never skip a failed page silently or retry SMTP.
 """
 from __future__ import annotations
 import time
+import read_guard as guard
 from fastapi import HTTPException
 from starlette.concurrency import run_in_threadpool
 import release_080 as base
@@ -26,17 +27,19 @@ def retry_scan(norm,folder,name,before_uid=None,expected=None,factory=smart.conn
     size=norm["scan_limit"]
     start=time.monotonic()
     for attempt in range(MAX_ATTEMPTS):
+        guard.checkpoint()
         try:
             page=scanner({**norm,"scan_limit":size},folder,name,before_uid,expected,factory)
             # If a batch returned partial header data, retry the same cursor
             # at a smaller size. No successful page advances twice.
-            if not page.get("errors") or size<=1 or attempt==MAX_ATTEMPTS-1 or time.monotonic()-start>=22:
+            if not page.get("errors") or size<=1 or attempt==MAX_ATTEMPTS-1 or guard.expired() or time.monotonic()-start>=22:
                 return page
+        except guard.DeadlineExceeded:raise
         except HTTPException as e:
-            if e.status_code not in (500,502,503,504) or attempt==MAX_ATTEMPTS-1 or size<=1 or time.monotonic()-start>=22:
+            if e.status_code not in (500,502,503,504) or attempt==MAX_ATTEMPTS-1 or size<=1 or guard.expired() or time.monotonic()-start>=22:
                 raise
         except Exception:
-            if attempt==MAX_ATTEMPTS-1 or size<=1 or time.monotonic()-start>=22:
+            if attempt==MAX_ATTEMPTS-1 or size<=1 or guard.expired() or time.monotonic()-start>=22:
                 raise
         size=max(1,size//2)
     raise HTTPException(503,"Header read unavailable")

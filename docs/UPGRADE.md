@@ -14,3 +14,7 @@ Runtime `.3` passed the documented acceptance scope and is deployed on the maint
 If the new version fails, stop new sends, read status for any in-flight operations, and retain evidence without exposing secrets. Restore the prior healthy deployment from Vercel's deployment view (or redeploy the verified previous source with the same stable origin and compatible configuration). Do not rotate credentials or flush Redis as a routine rollback. Check health/version, unauthenticated denial, OAuth/read access and expected sending state. Redis state may outlive a deployment; rollback does not undo email already accepted by SMTP. Do not reissue an uncertain send automatically. If rollback compatibility is unclear, stop and investigate in an isolated environment.
 
 After an actual credential compromise, rotate affected credentials through the appropriate provider, invalidate grants/sessions as supported and reconnect. This is separate from ordinary deployment. Document the incident without exposing old or new credentials.
+
+## Reliability candidate `.4`
+
+Review [the changed read deadline policy](RELIABILITY.md) before upgrading. Keep the existing deployment and stable origin available for rollback. Confirm the new version and the existing 19-tool contract, diagnostics and ordinary read operations after deployment. No credentials or send flags should change. No mandatory Cleanroom stage is introduced.

@@ -1,6 +1,6 @@
 # Acceptance report — final functional review (historical records below)
 
-Latest review: 2026-12-06. Runtime `0.9.0-rc.5.2.3` is unchanged. **Functional acceptance: PASS in the tested scope. Public prerelease: published on 2026-12-06; stable v1.0.0: HOLD.** The sections below preserve earlier evidence as history, including gates that were open at that time. The final section supersedes earlier status statements. Historical private records remain outside this source-only distribution.
+Historical baseline: 2026-12-06, runtime `0.9.0-rc.5.2.3`. **Historical functional acceptance: PASS in the tested scope. Public prerelease: published on 2026-12-06; stable v1.0.0: HOLD.** Current `.4` candidate evidence is recorded at the end. The sections below preserve earlier evidence as history, including gates that were open at that time. The final section supersedes earlier status statements. Historical private records remain outside this source-only distribution.
 
 | Evidence | Version and scope | Result |
 |---|---|---|
@@ -81,3 +81,12 @@ This closes the actual mixed delivery scenario, not the root-cause investigation
 - The owner published the reviewed candidate as a public MIT prerelease on GitHub. The maintainer's existing production backend was updated to the same `.3` runtime, then deployed from the reviewed GitHub `main` commit with Vercel root `src` and Python 3.12. All 19 MCP contracts and 14 diagnostic groups passed; SMTP authentication and NOOP passed, and read-only access to the existing mailbox was verified. No production SMTP submission was performed in those checks. The production synthetic-thread fixture was incomplete; prior isolated acceptance remains the evidence for that scenario.
 - Native in-chat approval (formerly RC8) is removed from scope. Browser-owner approval remains mandatory. The maintainer no longer requires a separate Cleanroom deployment stage; historical test evidence is retained. The intended daily client is the existing production plugin. No private deployment identifiers or credentials are recorded here.
 - Stable v1.0.0 is not yet released. Independent installation and penetration testing are outstanding; earlier intermittent approval and HTTP 502 causes remain unconfirmed. Current dependency advisory evidence is dated. These are explicit remaining risks, not proof of a defect-free or certified system. A coordinated version change and fresh acceptance are required for stable release.
+
+## RC21 reliability candidate — pinned technical acceptance
+
+Runtime `0.9.0-rc.5.2.4` includes the shared read deadline and fixed-category redacted diagnostics described in [RELIABILITY.md](docs/RELIABILITY.md). The earlier `.3` evidence is historical and is not a new live send test for `.4`.
+
+- Exact pinned regression on the verified candidate: Python 3.12.16; 34/34 runtime pins; pip check PASS; 547 tests, 0 failures, 0 errors, 0 skips. No live mailbox, SMTP credentials or owner tokens were used by the local tests.
+- Fresh exact-pin OSV scan at 2026-12-06T14:15:17.850353+00:00: 34/34 queried, no matching advisory IDs. This is not a security certification.
+- New tests include deadline, retry, worker propagation, IMAP socket guard, redacted diagnostic logging and existing approval integrity checks. No change to owner approval TTL, signature checks, SMTP retry policy or the MCP catalog is intended.
+- Production smoke tests for `.4` and any actual owner-approved delivery require separate verification after deployment. Earlier HTTP 502 and approval failures have no established root cause. Independent third-party installation and pentest remain unverified. Stable v1.0.0 remains HOLD until remaining risks are accepted and a stable version is validated and published.

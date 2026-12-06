@@ -41,3 +41,7 @@ python scripts/check_advisories.py > advisory-report.json
 ```
 
 Exit 0 means the OSV queries for exact declared runtime pins completed without matches, exit 1 means complete with matches requiring review, exit 2 means incomplete. The helper sends only public package names and versions to the fixed OSV endpoint. Keep a dated report and inspect findings; it neither installs nor upgrades packages. It is not a full system scan. See [OSV querybatch documentation](https://google.github.io/osv.dev/post-v1-querybatch/). The additional browser-transport regression uses Node's URL and URLSearchParams with the rendered script and a synthetic ASGI test client, not a real ChatGPT browser session.
+
+## Reliability candidate `.4`
+
+The additional local audit and deadline tests bring the expected full pinned suite to 547 cases. Require zero failures, errors and skips. The read deadline is not a hard kill of synchronous work; see [RELIABILITY.md](RELIABILITY.md).

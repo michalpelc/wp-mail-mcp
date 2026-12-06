@@ -14,6 +14,7 @@ import imaplib
 import json
 import re
 import time
+import read_guard as guard
 import unicodedata
 from datetime import date
 from email import policy
@@ -140,10 +141,17 @@ def imap_date(value):
 def connect():
     from app import credentials,TLS
     user,password=credentials()
-    c=imaplib.IMAP4_SSL("imap.wp.pl",993,ssl_context=TLS,timeout=12)
+    try:
+        c=imaplib.IMAP4_SSL("imap.wp.pl",993,ssl_context=TLS,timeout=guard.remaining(12))
+        guard.bound_imap(c,12)
+    except (imaplib.IMAP4.error,OSError) as exc:
+        guard.event("imap","transport_timeout" if isinstance(exc,TimeoutError) else "transport_error","connect",status=502)
+        raise
     c.debug=0
     try:c.login(user,password)
-    except Exception:
+    except Exception as exc:
+        if isinstance(exc,(imaplib.IMAP4.error,OSError)):
+            guard.event("imap","transport_timeout" if isinstance(exc,TimeoutError) else "protocol_or_auth","login",status=502)
         try:c.logout()
         except Exception:pass
         raise

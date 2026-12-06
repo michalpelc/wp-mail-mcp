@@ -2,7 +2,7 @@
 
 Private, single-owner bridge between WP Poczta and a compatible MCP client, using Python/FastAPI, Vercel and Upstash Redis. MIT-licensed project source. No ChatGPT Sites, CI/CD or extra paid service is required by the code.
 
-**Public prerelease `0.9.0-rc.5.2.3` — published on 2026-12-06 and deployed to the maintainer's production instance from GitHub. Not stable v1.0.0.** Optional sending requires explicit browser-owner approval; native in-chat approval is outside the project scope.
+**Current runtime candidate `0.9.0-rc.5.2.4` — reliability improvements on main.** The previous `0.9.0-rc.5.2.3` was published on 2026-12-06 and deployed to the maintainer's production instance from GitHub. Neither is stable v1.0.0. See [reliability notes](docs/RELIABILITY.md). Optional sending requires explicit browser-owner approval; native in-chat approval is outside the project scope.
 
 [Polski](README.pl.md) · [Install](docs/INSTALL.md) · [Install in Polish](docs/INSTALL.pl.md) · [Architecture](docs/ARCHITECTURE.md) · [Security](SECURITY.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Current acceptance](TEST_REPORT.md)
 

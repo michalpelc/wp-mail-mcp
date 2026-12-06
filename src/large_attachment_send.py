@@ -7,6 +7,7 @@ file. Only the verified complete MIME stream is submitted over SMTP TLS.
 No persistent attachment storage, no redirect following, no automatic retry.
 """
 from __future__ import annotations
+import read_guard as guard
 
 import base64
 import contextvars
@@ -199,9 +200,13 @@ def seal(record):
     return token
 
 def unseal(value):
-    if not isinstance(value,str) or not re.fullmatch(TOKEN_RE,value): raise HTTPException(400,"Invalid attachment approval link")
+    if not isinstance(value,str) or not re.fullmatch(TOKEN_RE,value):
+        guard.event("approval","invalid_format","unseal",status=400)
+        raise HTTPException(400,"Invalid attachment approval link")
     token,sig=value.rsplit(".",1)
-    if not hmac.compare_digest(sig,once.signature(token)): raise HTTPException(403,"Invalid attachment approval signature")
+    if not hmac.compare_digest(sig,once.signature(token)):
+        guard.event("approval","invalid_signature","unseal",status=403)
+        raise HTTPException(403,"Invalid attachment approval signature")
     try:
         compressed=sending.cipher().decrypt(token.encode(),ttl=TTL)
         dec=zlib.decompressobj()
@@ -225,7 +230,8 @@ def unseal(value):
             total+=item["size_bytes"]
         if total>MAX_RAW: raise ValueError
         return record
-    except (ValueError,TypeError,KeyError,AttributeError,InvalidToken,zlib.error,HTTPException):
+    except (ValueError,TypeError,KeyError,AttributeError,InvalidToken,zlib.error,HTTPException) as exc:
+        guard.event("approval","invalid_or_expired_cipher" if isinstance(exc,InvalidToken) else "invalid_record","unseal",status=410)
         raise HTTPException(410,"Attachment approval expired or invalid") from None
 
 def prepare(value,fetch=stream_file,limit_probe=legacy.smtp_limit,credentials=None):
@@ -256,6 +262,7 @@ def prepare(value,fetch=stream_file,limit_probe=legacy.smtp_limit,credentials=No
 def pending(record):
     current=auth.get(legacy.PENDING,auth.sha(record["nonce"]))
     if not auth.valid_owner_record(current,auth.owner_version()) or not auth.same(current.get("digest",""),fingerprint(record)):
+        guard.event("approval","pending_mismatch","pending",status=410)
         raise HTTPException(410,"Attachment approval expired or already used")
     return current
 

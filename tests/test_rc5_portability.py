@@ -63,5 +63,5 @@ def test_public_health_version_and_default_mode():
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app.app),base_url=auth.BASE) as c:
             res=await c.get('/')
             assert res.status_code==200 and res.json()=={'service':'wp-mail-bridge','version':rc.VERSION,'mode':'read-only'}
-            assert rc.VERSION=='0.9.0-rc.5.2.3'
+            assert rc.VERSION=='0.9.0-rc.5.2.4'
     asyncio.run(scenario())

@@ -2,7 +2,7 @@
 
 [English](INSTALL.md) · [Wymagania platformy](PLATFORM.md) · [Testy](TESTING.md)
 
-Dotyczy kandydata `0.9.0-rc.5.2.3`, nie stabilnej wersji. Nie podłączaj na początku ważnej skrzynki. Przed utworzeniem usług sprawdź, czy na obecnym koncie ChatGPT jest dostępna oficjalna opcja dodania własnego serwera MCP. Jeśli nie, przerwij; nie zmieniaj abonamentu ani nie korzystaj z Sites. Vercel Hobby tylko do dozwolonego użytku osobistego, Upstash Free w granicach limitów.
+Dotyczy kandydata `0.9.0-rc.5.2.4`, nie stabilnej wersji. Nie podłączaj na początku ważnej skrzynki. Przed utworzeniem usług sprawdź, czy na obecnym koncie ChatGPT jest dostępna oficjalna opcja dodania własnego serwera MCP. Jeśli nie, przerwij; nie zmieniaj abonamentu ani nie korzystaj z Sites. Vercel Hobby tylko do dozwolonego użytku osobistego, Upstash Free w granicach limitów.
 
 ## 1. Przygotowanie lokalne
 

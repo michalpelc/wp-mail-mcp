@@ -1,4 +1,4 @@
-"""WP Mail 0.9.0-rc.5.2.3: portable release candidate.
+"""WP Mail 0.9.0-rc.5.2.4: portable release candidate.
 
 Keep all established OAuth, owner approval, SMTP, IMAP and attachment
 boundaries. Retry only explicitly allowlisted, idempotent read operations on
@@ -13,6 +13,7 @@ from fastapi import HTTPException, Request
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 import release_readiness as stable
+import read_guard as guard
 import mail_oauth_v05 as auth
 import mail_mcp_v05 as mail
 import large_attachment_send as large
@@ -21,10 +22,12 @@ import owner_send_once as once
 import owner_session as sessions
 import chat_file_send as legacy
 
-VERSION="0.9.0-rc.5.2.3"
+VERSION="0.9.0-rc.5.2.4"
 READ_ONLY=frozenset({"read_message","read_messages","attachment_info","list_folders","list_recent_messages","mail_status","search_messages","smart_search_messages","read_thread"})
 TRANSIENT=frozenset({500,502,503,504})
 MAX_ATTEMPTS=2
+READ_BUDGET=30
+# A retry must finish within this shorter total budget, measured from the first attempt.
 RETRY_BUDGET=12
 RETRY_DELAY=0.5
 
@@ -52,10 +55,8 @@ def transient_response(response):
     # error strings, untrusted email bodies, or caller-controlled headers.
     return env["result"].get("isError") is True and data.get("status") in ("backend_error","unavailable","rejected") and type(data.get("http_status")) is int and data["http_status"] in TRANSIENT
 
-async def invoke_read(endpoint,scope,raw,retry,clock=time.monotonic,sleep=asyncio.sleep):
-    start=clock()
-    first_error=None
-    for attempt in range(MAX_ATTEMPTS if retry else 1):
+async def invoke_read(endpoint,scope,raw,retry,clock=time.monotonic,sleep=asyncio.sleep,operation=None):
+    async def call():
         received=False
         async def receive():
             nonlocal received
@@ -63,19 +64,53 @@ async def invoke_read(endpoint,scope,raw,retry,clock=time.monotonic,sleep=asynci
                 received=True
                 return {"type":"http.request","body":raw,"more_body":False}
             return {"type":"http.disconnect"}
+        return await endpoint(Request(scope,receive))
+
+    # Non-allowlisted tools, particularly approvals and writes, keep their
+    # original single-attempt behavior, without read cancellation or retry.
+    if not retry:return await call()
+    start=clock()
+    prior_response=None
+    prior_error=None
+    def report(reason,status,attempt):
+        if operation in READ_ONLY:
+            guard.event("read",reason,operation,status=status,attempts=attempt,elapsed=clock()-start)
+    def previous():
+        if prior_error is not None:raise prior_error
+        return prior_response
+    for attempt in range(MAX_ATTEMPTS):
+        deadline=start+(READ_BUDGET if attempt==0 else RETRY_BUDGET)
+        if attempt and clock()>=deadline:
+            report("deadline",504,attempt)
+            return previous()
         try:
-            response=await endpoint(Request(scope,receive))
+            with guard.scope(deadline,clock):
+                timer=asyncio.timeout(guard.remaining())
+                try:
+                    async with timer:
+                        response=await call()
+                    # Also reject late returns from synchronous or buffered I/O.
+                    guard.checkpoint()
+                except TimeoutError:
+                    if not timer.expired():raise
+                    raise guard.DeadlineExceeded() from None
+        except guard.DeadlineExceeded:
+            report("deadline",504,attempt+1)
+            raise
         except HTTPException as e:
-            if not retry or e.status_code not in TRANSIENT or attempt+1>=MAX_ATTEMPTS or clock()-start+RETRY_DELAY>=RETRY_BUDGET:
-                raise
-            first_error=e
-            await sleep(RETRY_DELAY)
-            continue
-        if not retry or not transient_response(response) or attempt+1>=MAX_ATTEMPTS or clock()-start+RETRY_DELAY>=RETRY_BUDGET:
-            return response
+            if e.status_code not in TRANSIENT:raise
+            prior_error=e;prior_response=None;status=e.status_code
+        else:
+            if not transient_response(response):return response
+            prior_error=None;prior_response=response
+            _,_,data=response_data(response)
+            status=data.get("http_status") if isinstance(data,dict) and type(data.get("http_status")) is int else response.status_code
+        if attempt+1>=MAX_ATTEMPTS or clock()-start+RETRY_DELAY>=RETRY_BUDGET:
+            report("upstream_error",status,attempt+1)
+            return previous()
+        report("retry",status,attempt+1)
         await sleep(RETRY_DELAY)
-    if first_error:raise first_error
-    raise HTTPException(503,"Read operation unavailable")
+    return previous()
 
 # Later compatibility layers may accidentally overwrite an earlier isError.
 # Independently verify all required diagnostic groups at the final MCP boundary.
@@ -169,8 +204,10 @@ async def checks():
     r=await invoke_read(broken,{"type":"http","method":"POST","path":"/mcp-mail","headers":[]},raw,True)
     out["persistent_failure_reported"]=len(calls)==2 and transient_response(r)
     calls.clear()
-    now=iter((0,RETRY_BUDGET+1))
-    r=await invoke_read(broken,{"type":"http","method":"POST","path":"/mcp-mail","headers":[]},raw,True,lambda:next(now))
+    now=[0]
+    async def slow_failure(req):
+        calls.append(await req.body());now[0]=RETRY_BUDGET+1;return rpc_fixture()
+    r=await invoke_read(slow_failure,{"type":"http","method":"POST","path":"/mcp-mail","headers":[]},raw,True,lambda:now[0])
     out["elapsed_budget_enforced"]=len(calls)==1 and transient_response(r)
     return {"checks":out,"passed":sum(bool(v) for v in out.values()),"total":len(out)}
 
@@ -203,7 +240,15 @@ def register(app,authorize):
                 return mail.rpc_error(query.get("id"),-32602,"Invalid tool arguments")
             result=await read_only_connection_result()
             return mail.rpc(query["id"],mail.text_result(result,result["diagnostic_summary"]["status"]!="pass"))
-        response=await invoke_read(endpoint,request.scope,raw,eligible(query))
+        retry=eligible(query)
+        try:
+            if retry:
+                response=await invoke_read(endpoint,request.scope,raw,True,operation=query["params"]["name"])
+            else:
+                response=await invoke_read(endpoint,request.scope,raw,False)
+        except guard.DeadlineExceeded as exc:
+            if not retry:raise
+            return mail.rpc(query["id"],mail.text_result({"status":"unavailable","http_status":504,"message":exc.detail},True))
         p=query.get("params",{}) if isinstance(query,dict) else {}
         if isinstance(query,dict) and query.get("method")=="initialize" and response.status_code==200:
             try:

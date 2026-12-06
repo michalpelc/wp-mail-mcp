@@ -66,10 +66,11 @@ def test_read_retry_delayed_exact_payload_no_new_attempts():
 
 
 def test_no_backoff_or_retry_when_remaining_budget_is_insufficient():
-    calls=[];delays=[];clock=iter([0,rc.RETRY_BUDGET-rc.RETRY_DELAY/2])
-    async def endpoint(req):calls.append(await req.body());return rc.rpc_fixture(502)
+    calls=[];delays=[];clock=[0]
+    async def endpoint(req):
+        calls.append(await req.body());clock[0]=rc.RETRY_BUDGET-rc.RETRY_DELAY/2;return rc.rpc_fixture(502)
     async def sleep(value):delays.append(value)
-    r=asyncio.run(rc.invoke_read(endpoint,{'type':'http','method':'POST','path':'/mcp-mail','headers':[]},b'fixture',True,clock=lambda:next(clock),sleep=sleep))
+    r=asyncio.run(rc.invoke_read(endpoint,{'type':'http','method':'POST','path':'/mcp-mail','headers':[]},b'fixture',True,clock=lambda:clock[0],sleep=sleep))
     assert len(calls)==1 and not delays and rc.transient_response(r)
 
 

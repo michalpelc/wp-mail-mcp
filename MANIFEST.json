@@ -1,5 +1,5 @@
 {
-  "version": "0.9.0-rc.5.2.3",
+  "version": "0.9.0-rc.5.2.4",
   "files": [
     {
       "file": ".env.example",
@@ -13,8 +13,8 @@
     },
     {
       "file": "CHANGELOG.md",
-      "size": 8736,
-      "sha256": "994b1202ba973d6260b2ee42f2677b49412500ed1857c3a1ef465e11f0b06eef"
+      "size": 9698,
+      "sha256": "78756b2040d94f3f2646395879ccac77fcb30d64816e477cda0e7f9fbd5c786f"
     },
     {
       "file": "CONTRIBUTING.md",
@@ -28,13 +28,13 @@
     },
     {
       "file": "README.md",
-      "size": 5069,
-      "sha256": "a7a2ea253f2b5270c6d9fb7648eccec6c7d330bb4de847aa3a24d07212b0fc48"
+      "size": 5198,
+      "sha256": "47e4c08ce6a6a4e4a37168e74826b8ddd7d80f6c76f3ebefe76a5d8cc7ce0a36"
     },
     {
       "file": "README.pl.md",
-      "size": 3654,
-      "sha256": "79a3d47a343a7bad2b712201c077b3c9796ee934e7e3509030c29b27489444df"
+      "size": 3765,
+      "sha256": "5d861ee779d60a19429d44fd8b2ef92823608d6e2230a46e446198988a42bddc"
     },
     {
       "file": "SECURITY.md",
@@ -43,8 +43,8 @@
     },
     {
       "file": "TEST_REPORT.md",
-      "size": 13597,
-      "sha256": "ade62d883b3db52f38f9b62b85a1d2b7baaf06c3014599031eac6647e71c2bd3"
+      "size": 14941,
+      "sha256": "b23e0b2ec8dc926e595f58304c5140e3ec5b80c53336711d6cea2b4cbd7840f8"
     },
     {
       "file": "THIRD_PARTY_NOTICES.md",
@@ -69,12 +69,12 @@
     {
       "file": "docs/INSTALL.md",
       "size": 13169,
-      "sha256": "8f62fd3d955f38bb020933e85db63a5bb0834864f05be7c6aa25ecbcf0b8fd66"
+      "sha256": "4fae0d4121733f21024c8871b8adba65c3f2f96b8896375adadc7935d8645dc8"
     },
     {
       "file": "docs/INSTALL.pl.md",
       "size": 7276,
-      "sha256": "9d1c7764093ed176c6c37909f4e1716229cfa80318041242625ec902c703b98a"
+      "sha256": "bc2d05b75343249f1a574fcde89105050a9b51a7b6927c9a9968619a40fbdfc2"
     },
     {
       "file": "docs/PLATFORM.md",
@@ -83,13 +83,18 @@
     },
     {
       "file": "docs/RELEASE_PUBLICATION.md",
-      "size": 3099,
-      "sha256": "62d7ea7ab0bbfefc62a55770ad536bf28d9e9013e2033d2c6657ce24f1366bb2"
+      "size": 3389,
+      "sha256": "30db52632cbf820d3825d416207e09af04d54b5a4c475cbe9dff55d18c14b571"
+    },
+    {
+      "file": "docs/RELIABILITY.md",
+      "size": 2963,
+      "sha256": "2c7ce4407ed16cdb68e4a5cbf4e57416b30970aa30a4a3481ad7dc26b8a66c93"
     },
     {
       "file": "docs/TESTING.md",
-      "size": 4700,
-      "sha256": "722ce8d6a4dc097fc1c7b0452800593a74079329efcf1857881154ca6fa128fd"
+      "size": 4966,
+      "sha256": "406421d20f113e6e632771ff457ab0c7f432ff7f3c8a5dd2dcb70135937f903c"
     },
     {
       "file": "docs/TOOLS.json",
@@ -103,8 +108,8 @@
     },
     {
       "file": "docs/UPGRADE.md",
-      "size": 2575,
-      "sha256": "e3def40328a2b5b5a6f42ba7672e8b1f45189a1ac79481195c837adb3a5d8db0"
+      "size": 2960,
+      "sha256": "505a88f01af1c5ea73df5d71c061c5de840bef1f6ab57df26d701011e779d859"
     },
     {
       "file": "docs/USAGE.md",
@@ -138,8 +143,8 @@
     },
     {
       "file": "src/app.py",
-      "size": 13100,
-      "sha256": "f73bb6e766905a75854b7e1f256ce0967fe32dd3dc0a9e33fc39455713157e0f"
+      "size": 13578,
+      "sha256": "4bb03126a6b447d5c2fde650250ac06f845ea15b13ba9fd19352ff5203304293"
     },
     {
       "file": "src/attachment_images.py",
@@ -173,8 +178,8 @@
     },
     {
       "file": "src/large_attachment_send.py",
-      "size": 30554,
-      "sha256": "35aea83508702be8cbc98086a36f3b488cc2e70d689bfc65a5d6f5cd6b3ba191"
+      "size": 30951,
+      "sha256": "d296dd42be02a8cb1c4fbaec0e6c4194ec520acee1e9b3f1bd4c25c4987cc1bb"
     },
     {
       "file": "src/mail_mcp_v05.py",
@@ -253,8 +258,8 @@
     },
     {
       "file": "src/mcp_oauth.py",
-      "size": 1436,
-      "sha256": "c00f4da2476327a488a799695bfc549e6cd006bf7b45880db56ff7a1f71db415"
+      "size": 1822,
+      "sha256": "98afa699aaca24cf893eb29b6f4806b5907b5d638d11ab31eb084a02c45688bd"
     },
     {
       "file": "src/owner_send.py",
@@ -272,6 +277,11 @@
       "sha256": "79860c269f9426a184f93ada22e24dbc4bf10d410d2263694907e0274fa4e3ab"
     },
     {
+      "file": "src/read_guard.py",
+      "size": 3889,
+      "sha256": "730278125aa94fa49de2347d8d27175f3cc760350f53348d805c5b61873ab34a"
+    },
+    {
       "file": "src/release_070.py",
       "size": 16936,
       "sha256": "f34c110dc06a70573923a79b26cc8228a3068b51777df463a2bd7e3142d0fe90"
@@ -283,8 +293,8 @@
     },
     {
       "file": "src/release_candidate.py",
-      "size": 14753,
-      "sha256": "d22e0f4882e736f13bf78f4854e3248d41b171665851b2509482fa4f09ee52a3"
+      "size": 16814,
+      "sha256": "c5e7844e246cbf7e148fbf5d5388b64534020428a7c18222d02092e290d03fee"
     },
     {
       "file": "src/release_controls.py",
@@ -303,8 +313,8 @@
     },
     {
       "file": "src/search_resilience.py",
-      "size": 6015,
-      "sha256": "3e7bc1807bbfea8e058a34f0ec6e934487c6a0df87252c4ad6c9fbe0086ad37b"
+      "size": 6170,
+      "sha256": "35946ecebc4e17387401c856a82e78767601d21b5f2c98151ee473b48c2f736c"
     },
     {
       "file": "src/sent_sync.py",
@@ -313,8 +323,8 @@
     },
     {
       "file": "src/smart_search.py",
-      "size": 35276,
-      "sha256": "89f8dca4341494d65f9c15714e5a1d7818daa930b69110226a7203d92bfeb39b"
+      "size": 35743,
+      "sha256": "fae0ac001ea83d388387bff5e1e2fbfa853a7b1ae5906b4befe56a4bd09b4a69"
     },
     {
       "file": "src/unified_send.py",
@@ -325,6 +335,11 @@
       "file": "tests/conftest.py",
       "size": 364,
       "sha256": "f5e4d8c0177705c468942c303b7390a3833cae3e9064cdbc1468a240694007d4"
+    },
+    {
+      "file": "tests/test_additional_release_review.py",
+      "size": 6164,
+      "sha256": "f64c6bb261579f769e04f381b112b5c379e3030e32f6b6b0b73d124487e2be43"
     },
     {
       "file": "tests/test_rc11_advisory_gate.py",
@@ -368,8 +383,8 @@
     },
     {
       "file": "tests/test_rc521_acceptance.py",
-      "size": 5394,
-      "sha256": "3671b1fd62e1272627e44a76d19c390e4ad7cb01348b5c6211a01b21228990a2"
+      "size": 5403,
+      "sha256": "fe7b2470dd84b354f8d7eab5c860e7dfc684075f29773c065b497cf8635effbe"
     },
     {
       "file": "tests/test_rc52_security.py",
@@ -394,7 +409,7 @@
     {
       "file": "tests/test_rc5_portability.py",
       "size": 3964,
-      "sha256": "5858287892f4c02ce735154bd63b7f2d308f15a1f93f97892f677f5b288adef3"
+      "sha256": "bc99db8c1f61d4af872ebfe90addbc969c34c7edb58f9a29d887e58f3bc11dd3"
     },
     {
       "file": "tests/test_rc5_release_archive.py",
@@ -430,6 +445,11 @@
       "file": "tests/test_rc9_security_review.py",
       "size": 4950,
       "sha256": "17a26f02aece8c1c8a28fd5d6bb293e651f1ac2d1c967df16f5e1b91a5b2d1c8"
+    },
+    {
+      "file": "tests/test_read_deadline.py",
+      "size": 9278,
+      "sha256": "c04b40863d16987b903d58180ce7f36c41547017ca7e7c8c66c9432ee87c4322"
     },
     {
       "file": "tests/test_release_runtime_preflight.py",

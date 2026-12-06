@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0-rc.5.2.4 — read reliability and redacted diagnostics
+
+- Add a 30-second execution/response budget for allowlisted reads; a second attempt must finish within the original 12-second retry budget. No new automatic retries after the deadline. The authenticated request parsing and other non-allowlisted tools retain their existing behavior.
+- Share read deadlines with worker threads; clamp IMAP socket and Redis timeouts, stop subsequent I/O when the budget is exhausted, and return a structured MCP deadline error without treating incomplete reads as complete. This is not a hard kill of synchronous I/O.
+- Add redacted fixed-category read, IMAP, Redis and attachment-approval diagnostics. Preserve owner approval, signatures, session, TTL, proof, SMTP and Sent behavior.
+- Integrate the additional audit tests and deadline regressions. Historical HTTP 502 and approval incident causes remain unconfirmed. See [reliability notes](docs/RELIABILITY.md).
+
 ## RC10 — documentation and source review (same runtime `.3`)
 
 - Consolidate current scoped acceptance and known limitations; Polish and English setup, platform eligibility, troubleshooting, upgrade/rollback and manual publication.

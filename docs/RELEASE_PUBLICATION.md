@@ -27,3 +27,7 @@ git push -u origin main
 ```
 
 Only after separate public-release approval, change visibility and create the matching tag/release with the reviewed source and checksum. Configure deployments only with separate approval and verify the intended production target. Check that the published README describes platform eligibility, browser approval and residual risks accurately. Do not claim security certification or universal Plus support.
+
+## Subsequent `.4` candidate
+
+The original `.3` tag remains immutable. The `.4` candidate on main must pass the pinned regression and a fresh advisory check before an authorized production push. A successful code push does not publish a stable release or establish independent acceptance.

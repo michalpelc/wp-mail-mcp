@@ -4,6 +4,7 @@ import imaplib
 import os
 import re
 import ssl
+import read_guard as guard
 from contextlib import contextmanager
 from email import policy
 from email.parser import BytesParser
@@ -92,15 +93,23 @@ def folder_display(raw):
 def mailbox(folder='INBOX', select=True):
     user, password = credentials()
     name = folder_bytes(folder)
+    stage='connect'
     try:
-        with imaplib.IMAP4_SSL('imap.wp.pl', 993, ssl_context=TLS, timeout=15) as conn:
+        with imaplib.IMAP4_SSL('imap.wp.pl', 993, ssl_context=TLS, timeout=guard.remaining(15)) as conn:
+            guard.bound_imap(conn, 15)
+            stage='login'
             conn.login(user, password)
             if select:
+                stage='select'
                 status, _ = conn.select(quoted(name), readonly=True)
                 if status != 'OK':
+                    guard.event('imap','protocol_or_auth',stage,status=502)
                     raise HTTPException(502, 'Cannot select mailbox')
+            stage='command'
             yield conn
-    except (imaplib.IMAP4.error, OSError):
+    except (imaplib.IMAP4.error, OSError) as exc:
+        reason='transport_timeout' if isinstance(exc, TimeoutError) else 'protocol_or_auth' if isinstance(exc, imaplib.IMAP4.error) else 'transport_error'
+        guard.event('imap',reason,stage,status=502)
         raise HTTPException(502, 'WP connection or authentication failed') from None
 
 

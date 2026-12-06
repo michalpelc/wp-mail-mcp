@@ -1,5 +1,7 @@
 """Upstash REST storage only. No test OAuth or public MCP endpoints."""
 import os,json
+import read_guard as guard
+from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import Request,build_opener,HTTPRedirectHandler,ProxyHandler
 from fastapi import HTTPException
@@ -16,10 +18,15 @@ def redis(*args):
             raise ValueError()
         req=Request(url.rstrip("/"),data=json.dumps(args).encode(),headers={"Authorization":"Bearer "+secret,"Content-Type":"application/json"},method="POST")
         # Do not forward credentials through environment-configured proxies.
-        with build_opener(ProxyHandler({}),NoRedirect()).open(req,timeout=10) as r:
+        with build_opener(ProxyHandler({}),NoRedirect()).open(req,timeout=guard.remaining(10)) as r:
             raw=r.read(8000001)
+        guard.checkpoint()
         if len(raw)>8000000:raise ValueError()
         d=json.loads(raw)
         if not isinstance(d,dict) or "error" in d or "result" not in d:raise ValueError()
         return d["result"]
-    except Exception:raise HTTPException(503,"Storage unavailable") from None
+    except guard.DeadlineExceeded:raise
+    except Exception as exc:
+        timed_out=isinstance(exc,TimeoutError) or isinstance(exc,URLError) and isinstance(exc.reason,TimeoutError)
+        guard.event("redis","transport_timeout" if timed_out else "storage_unavailable","storage",status=503)
+        raise HTTPException(503,"Storage unavailable") from None

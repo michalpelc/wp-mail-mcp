@@ -2,7 +2,7 @@
 
 Prywatna integracja Poczty WP z kompatybilnym klientem MCP. Python/FastAPI, Vercel i Upstash Redis; jedna skrzynka i jeden właściciel na instancję. Kod projektu na licencji MIT.
 
-**Publiczne wydanie wstępne `0.9.0-rc.5.2.3` – opublikowane 6 grudnia 2026 r. i wdrożone na produkcji autora z GitHuba.** To nie jest stabilne v1.0.0. Zatwierdzanie wysyłki wymaga przeglądarki; natywna autoryzacja w czacie nie należy do zakresu projektu.
+**Aktualny kandydat `0.9.0-rc.5.2.4` – poprawki niezawodności na main.** Poprzednie wydanie `0.9.0-rc.5.2.3` opublikowano 6 grudnia 2026 r. i wdrożono na produkcji autora z GitHuba. Nie jest to stabilne v1.0.0. Zobacz [opis niezawodności](docs/RELIABILITY.md). Zatwierdzanie wysyłki wymaga przeglądarki; natywna autoryzacja w czacie nie należy do zakresu projektu.
 
 [English](README.md) · [Instalacja PL](docs/INSTALL.pl.md) · [Instalacja EN](docs/INSTALL.md) · [Architektura](docs/ARCHITECTURE.md) · [Bezpieczeństwo](SECURITY.md) · [Rozwiązywanie problemów](docs/TROUBLESHOOTING.md) · [Wyniki testów](TEST_REPORT.md)
 
