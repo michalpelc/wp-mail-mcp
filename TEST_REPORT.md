@@ -1,6 +1,6 @@
 # Acceptance report — final functional review (historical records below)
 
-Latest review: 2026-12-06. Runtime `0.9.0-rc.5.2.3` is unchanged. **Functional acceptance: PASS in the tested scope. Public prerelease: awaiting owner approval; stable v1.0.0: HOLD.** The sections below preserve earlier evidence as history, including gates that were open at that time. The final section supersedes earlier status statements. Historical private records remain outside this source-only distribution.
+Latest review: 2026-12-06. Runtime `0.9.0-rc.5.2.3` is unchanged. **Functional acceptance: PASS in the tested scope. Public prerelease: published on 2026-12-06; stable v1.0.0: HOLD.** The sections below preserve earlier evidence as history, including gates that were open at that time. The final section supersedes earlier status statements. Historical private records remain outside this source-only distribution.
 
 | Evidence | Version and scope | Result |
 |---|---|---|
@@ -75,3 +75,9 @@ This closes the actual mixed delivery scenario, not the root-cause investigation
 - OSV: 34/34 exact runtime pins checked on 2026-12-05, zero matching advisory IDs; no independent pentest or guarantee of security. Earlier approval failures and transient HTTP 502 remain of unknown root cause; no security controls weakened. Link expiry is intentional. Independent installation by another eligible account remains unverified; new external MCP access on Plus is not guaranteed. Parser process isolation and hash-locked dependency supply chain are not claimed.
 
 **Disposition:** the tested functional scope passes. Recommend a public prerelease using the exact tested version only after owner explicitly accepts these residual risks and authorizes public repository/release creation. Do not tag this as v1.0.0; stable release requires coordinated version change, fresh validation, and remaining gate disposition. No production change, new SMTP submission, or GitHub publication by this packaging step.
+
+## Production and public release disposition — 2026-12-06 (current status)
+
+- The owner published the reviewed candidate as a public MIT prerelease on GitHub. The maintainer's existing production backend was updated to the same `.3` runtime, then deployed from the reviewed GitHub `main` commit with Vercel root `src` and Python 3.12. All 19 MCP contracts and 14 diagnostic groups passed; SMTP authentication and NOOP passed, and read-only access to the existing mailbox was verified. No production SMTP submission was performed in those checks. The production synthetic-thread fixture was incomplete; prior isolated acceptance remains the evidence for that scenario.
+- Native in-chat approval (formerly RC8) is removed from scope. Browser-owner approval remains mandatory. The maintainer no longer requires a separate Cleanroom deployment stage; historical test evidence is retained. The intended daily client is the existing production plugin. No private deployment identifiers or credentials are recorded here.
+- Stable v1.0.0 is not yet released. Independent installation and penetration testing are outstanding; earlier intermittent approval and HTTP 502 causes remain unconfirmed. Current dependency advisory evidence is dated. These are explicit remaining risks, not proof of a defect-free or certified system. A coordinated version change and fresh acceptance are required for stable release.

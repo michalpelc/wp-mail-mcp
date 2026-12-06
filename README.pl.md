@@ -2,7 +2,7 @@
 
 Prywatna integracja Poczty WP z kompatybilnym klientem MCP. Python/FastAPI, Vercel i Upstash Redis; jedna skrzynka i jeden właściciel na instancję. Kod projektu na licencji MIT.
 
-**Kandydat `0.9.0-rc.5.2.3` – wdrożony w odizolowanym środowisku testowym, nieopublikowany.** To nie jest stabilne v1.0.0. Ten pakiet aktualizuje tylko dokumentację akceptacji. Zatwierdzanie wysyłki nadal wymaga karty przeglądarki; jej zamknięcie zależy od przeglądarki.
+**Publiczne wydanie wstępne `0.9.0-rc.5.2.3` – opublikowane 6 grudnia 2026 r. i wdrożone na produkcji autora z GitHuba.** To nie jest stabilne v1.0.0. Zatwierdzanie wysyłki wymaga przeglądarki; natywna autoryzacja w czacie nie należy do zakresu projektu.
 
 [English](README.md) · [Instalacja PL](docs/INSTALL.pl.md) · [Instalacja EN](docs/INSTALL.md) · [Architektura](docs/ARCHITECTURE.md) · [Bezpieczeństwo](SECURITY.md) · [Rozwiązywanie problemów](docs/TROUBLESHOOTING.md) · [Wyniki testów](TEST_REPORT.md)
 
@@ -25,4 +25,4 @@ Postępuj według [pełnej instrukcji PL](docs/INSTALL.pl.md). Używaj oddzielne
 
 ## Status wydania
 
-Rzeczywista wysyłka mieszana na `.3` zakończyła się powodzeniem; oba załączniki w Sent i INBOX mają zgodne SHA-256. Przyczyna wcześniejszych błędów RC7-002 nie została ustalona. Przejściowy HTTP 502 przy odczycie ustąpił. Skan OSV 34 przypiętych wersji z 2026-12-05 nie zwrócił dopasowań. Pełna regresja `.3` na Pythonie 3.12.16: 493/493, bez pominięć, 34/34 przypiętych zależności. Osobna wysyłka pliku ChatGPT i pobranie pliku na MacBooka zakończyły się powodzeniem; SHA-256 zgodne. Brak niezależnej instalacji przez inną osobę i pentestu. Możliwe jest wydanie publiczne jako prerelease tej dokładnej wersji po akceptacji ryzyk przez właściciela; wydanie stabilne pozostaje wstrzymane. Zobacz [raport](TEST_REPORT.md), [zmiany](CHANGELOG.md), [licencję](LICENSE) i [procedurę publikacji](docs/RELEASE_PUBLICATION.md). Projekt nie jest oficjalnym produktem WP ani OpenAI.
+Rzeczywista wysyłka mieszana na `.3` zakończyła się powodzeniem; oba załączniki w Sent i INBOX mają zgodne SHA-256. Przyczyna wcześniejszych błędów RC7-002 nie została ustalona. Przejściowy HTTP 502 przy odczycie ustąpił. Skan OSV 34 przypiętych wersji z 2026-12-05 nie zwrócił dopasowań. Pełna regresja `.3` na Pythonie 3.12.16: 493/493, bez pominięć, 34/34 przypiętych zależności. Osobna wysyłka pliku ChatGPT i pobranie pliku na MacBooka zakończyły się powodzeniem; SHA-256 zgodne. Brak niezależnej instalacji przez inną osobę i pentestu. Wydanie publiczne jest już dostępne jako prerelease; wydanie stabilne pozostaje wstrzymane. Autor korzysta z istniejącej produkcji połączonej z GitHubem (`main`, katalog `src`), bez obowiązkowego etapu Cleanroom i bez własnego procesu CI/CD. Zobacz [raport](TEST_REPORT.md), [zmiany](CHANGELOG.md), [licencję](LICENSE) i [procedurę publikacji](docs/RELEASE_PUBLICATION.md). Projekt nie jest oficjalnym produktem WP ani OpenAI.

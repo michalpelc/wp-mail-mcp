@@ -58,4 +58,4 @@ sequenceDiagram
   C->>B: Read delivery status
 ```
 
-No Sites or CI/CD component. Client read scope is not a send authorization. Diagram is conceptual; external integrations and limits vary. See [current evidence](../TEST_REPORT.md).
+Browser-owner approval is the supported sending design; native in-chat approval is out of scope. The maintainer's production instance is linked to GitHub (`main`, root `src`) and uses the existing single production MCP plugin. Native Git integration is optional for other installations; no Sites or custom CI/CD component is required. Cleanroom is retained only as historical test evidence and optional recovery infrastructure, not a required maintainer deployment stage. Client read scope is not a send authorization. Diagram is conceptual; external integrations and limits vary. See [current evidence](../TEST_REPORT.md).

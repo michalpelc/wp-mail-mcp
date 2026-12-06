@@ -28,13 +28,13 @@
     },
     {
       "file": "README.md",
-      "size": 4924,
-      "sha256": "bacf2d747ab80bbf80fda85dbeeae30cde26b04c4d0057402ca6ee46632a4808"
+      "size": 5069,
+      "sha256": "a7a2ea253f2b5270c6d9fb7648eccec6c7d330bb4de847aa3a24d07212b0fc48"
     },
     {
       "file": "README.pl.md",
-      "size": 3574,
-      "sha256": "c8568e134ccdbb2825789bfaffc3c9732300e52b8753293ead5e59a31f14a203"
+      "size": 3654,
+      "sha256": "79a3d47a343a7bad2b712201c077b3c9796ee934e7e3509030c29b27489444df"
     },
     {
       "file": "SECURITY.md",
@@ -43,8 +43,8 @@
     },
     {
       "file": "TEST_REPORT.md",
-      "size": 12193,
-      "sha256": "81641cdb3c10fd4450a8731e97fb72edbc621f1f964cb649c3d81054696bbb35"
+      "size": 13597,
+      "sha256": "ade62d883b3db52f38f9b62b85a1d2b7baaf06c3014599031eac6647e71c2bd3"
     },
     {
       "file": "THIRD_PARTY_NOTICES.md",
@@ -53,8 +53,8 @@
     },
     {
       "file": "docs/ARCHITECTURE.md",
-      "size": 4441,
-      "sha256": "b0d1e94f98ad95ddd32326c48a5962e07ce8762266f0f9623403e78469de6ac9"
+      "size": 4884,
+      "sha256": "7cc261d5ab06e363177d505a89d4b7adae398928127f67af9d5c457da419179c"
     },
     {
       "file": "docs/CHATGPT_COMPAT.md",
@@ -68,8 +68,8 @@
     },
     {
       "file": "docs/INSTALL.md",
-      "size": 13191,
-      "sha256": "467c59912cf86ec9cdf0fa3bbbcf4b6916d3983df7ea2604205e47dd9c01c957"
+      "size": 13169,
+      "sha256": "8f62fd3d955f38bb020933e85db63a5bb0834864f05be7c6aa25ecbcf0b8fd66"
     },
     {
       "file": "docs/INSTALL.pl.md",
@@ -83,13 +83,13 @@
     },
     {
       "file": "docs/RELEASE_PUBLICATION.md",
-      "size": 2867,
-      "sha256": "be25b2762fe72c5bbe6d80543cb9a00527642ca37bd390d82c5fbd447cee69dd"
+      "size": 3099,
+      "sha256": "62d7ea7ab0bbfefc62a55770ad536bf28d9e9013e2033d2c6657ce24f1366bb2"
     },
     {
       "file": "docs/TESTING.md",
-      "size": 4653,
-      "sha256": "2bdfcf281418ee75faae6ce93de948fa15501dc5abdffc691509facc7e544386"
+      "size": 4700,
+      "sha256": "722ce8d6a4dc097fc1c7b0452800593a74079329efcf1857881154ca6fa128fd"
     },
     {
       "file": "docs/TOOLS.json",
@@ -103,8 +103,8 @@
     },
     {
       "file": "docs/UPGRADE.md",
-      "size": 2192,
-      "sha256": "a2003a06f321ffebba3296c7a87b340ae7233ffe3d6b015f302b2de3a8a41599"
+      "size": 2575,
+      "sha256": "e3def40328a2b5b5a6f42ba7672e8b1f45189a1ac79481195c837adb3a5d8db0"
     },
     {
       "file": "docs/USAGE.md",

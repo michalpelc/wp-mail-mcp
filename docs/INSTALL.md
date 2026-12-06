@@ -2,7 +2,7 @@
 
 [Polska wersja](INSTALL.pl.md) · [Platform eligibility](PLATFORM.md) · [Current test evidence](../TEST_REPORT.md)
 
-**Local review candidate, not an accepted production release.** Before creating any external resources, verify the client exposes the supported custom MCP setup on your existing account. See PLATFORM.md; stop if unavailable. Vercel Hobby is for personal/non-commercial use, and Upstash Free quotas apply.
+**Public prerelease, not stable v1.0.0.** Before creating any external resources, verify the client exposes the supported custom MCP setup on your existing account. See PLATFORM.md; stop if unavailable. Vercel Hobby is for personal/non-commercial use, and Upstash Free quotas apply.
 
 ## 1. Prerequisites
 

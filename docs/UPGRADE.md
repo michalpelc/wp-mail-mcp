@@ -1,13 +1,13 @@
 # Manual upgrade and rollback / Aktualizacja i powrót
 
-The RC10 package does not change runtime code from `.3`; `.3` itself is not yet deployed or accepted. Do not replace a healthy production version merely because this documentation is newer.
+Runtime `.3` passed the documented acceptance scope and is deployed on the maintainer's existing production project through GitHub. The maintainer uses `main` with Vercel root `src`, without a mandatory separate Cleanroom deployment. Do not replace a healthy production version merely because this documentation is newer.
 
 ## Before an upgrade
 
 1. Verify the source ZIP using a trusted verifier and independently obtained digest. Read acceptance status and changes. Run clean Python 3.12 `pip check`, runtime pin verification and full tests; do not waive skips silently.
 2. Record current deployment and stable origin privately; retain a rollback target. Preserve current OAuth identity, signing/bridge keys, Redis and mailbox credentials. Never copy production secrets into a preview or backup archive.
-3. Deploy to a dedicated test project with isolated Redis and mailbox first. Run unauthorized and authorized diagnostics, read checks and synthetic end-to-end acceptance. Actual sends require owner approval. If full acceptance is incomplete, do not promote.
-4. On explicit approval, manually deploy only `src/` to the intended project. Verify selected team/project before `vercel --prod`, inspect build, verify version and read-only checks. Do not enable a send flag as part of routine upgrade. No CI/CD.
+3. Run offline regression and synthetic integration checks without live credentials before changing runtime code. A separate test project is optional for the maintainer, and recommended for higher-risk changes or independent installations. Do not use production mailbox data as a test fixture. Actual sends require owner approval. If required acceptance is incomplete, do not promote.
+4. On explicit approval, deploy the reviewed commit from `main` with Vercel root `src` or manually deploy only `src/` to the intended project. Git integration can trigger deployments on pushes; restrict writes to the production branch. Inspect build, confirm stable alias, version and read-only diagnostics. Preserve send flags and credentials. No custom CI/CD required.
 
 ## Rollback
 

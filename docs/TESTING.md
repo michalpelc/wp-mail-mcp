@@ -30,7 +30,7 @@ Use an address you control, a benign subject beginning `E2E-RC-WP-ATTACHMENTS-`,
 
 ## Gate record
 
-Use PASS / FAIL / SKIP / NOT RUN, with scope (local, isolated cloud, actual client) and candidate version. For an uncertain delivery, check status, Sent and recipient before any retry. The `.3` review candidate has actual mixed E2E delivery evidence (both received and Sent digests matched). Earlier approval failures remain unexplained; intermittent HTTP 502 occurred during verification and recovered. The 34-pin OSV scan completed without matches. Exact pinned regression (493/493), host-only delivery and owner-device download all passed on `.3` or its tested owner workstation. Independent-user acceptance remains unverified. No-tab RC8 is deferred and is not a release requirement.
+Use PASS / FAIL / SKIP / NOT RUN, with scope (local, isolated cloud, actual client) and candidate version. For an uncertain delivery, check status, Sent and recipient before any retry. The `.3` review candidate has actual mixed E2E delivery evidence (both received and Sent digests matched). Earlier approval failures remain unexplained; intermittent HTTP 502 occurred during verification and recovered. The 34-pin OSV scan completed without matches. Exact pinned regression (493/493), host-only delivery and owner-device download all passed on `.3` or its tested owner workstation. Independent-user acceptance remains unverified. Native in-chat approval (formerly RC8) is excluded from scope; browser-owner approval remains required.
 
 ### RC11 repeatable advisory gate
 

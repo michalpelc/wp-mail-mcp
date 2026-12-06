@@ -2,7 +2,7 @@
 
 Private, single-owner bridge between WP Poczta and a compatible MCP client, using Python/FastAPI, Vercel and Upstash Redis. MIT-licensed project source. No ChatGPT Sites, CI/CD or extra paid service is required by the code.
 
-**Review candidate `0.9.0-rc.5.2.3` — deployed to an isolated test installation; not publicly released, not v1.0.0.** This package updates acceptance documentation only. Optional sending uses explicit browser-owner approval, not a native ChatGPT write action.
+**Public prerelease `0.9.0-rc.5.2.3` — published on 2026-12-06 and deployed to the maintainer's production instance from GitHub. Not stable v1.0.0.** Optional sending requires explicit browser-owner approval; native in-chat approval is outside the project scope.
 
 [Polski](README.pl.md) · [Install](docs/INSTALL.md) · [Install in Polish](docs/INSTALL.pl.md) · [Architecture](docs/ARCHITECTURE.md) · [Security](SECURITY.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Current acceptance](TEST_REPORT.md)
 
@@ -48,4 +48,4 @@ Use a trusted copy of `scripts/verify_release.py` to check a downloaded ZIP agai
 
 ## Release and contributions
 
-[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Manual publication checklist](docs/RELEASE_PUBLICATION.md). All three attachment delivery modes have live acceptance evidence (WP-only on `.2`; mixed and host-only on `.3`), and the owner-device download digest matched. The unchanged `.3` passed 493/493 tests on Python 3.12.16 with all 34 exact runtime pins and no skips. The 34-pin OSV scan returned no matches on 2026-12-05. Earlier approval failures and transient HTTP 502 reads recovered but their causes remain unconfirmed. Independent third-party installation and pentest are not established. A public prerelease of this exact candidate is a reasonable scoped option after owner approval; stable v1.0.0 remains gated. No automated deploy workflows.
+[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Manual publication checklist](docs/RELEASE_PUBLICATION.md). All three attachment delivery modes have live acceptance evidence (WP-only on `.2`; mixed and host-only on `.3`), and the owner-device download digest matched. The unchanged `.3` passed 493/493 tests on Python 3.12.16 with all 34 exact runtime pins and no skips. The 34-pin OSV scan returned no matches on 2026-12-05. Earlier approval failures and transient HTTP 502 reads recovered but their causes remain unconfirmed. Independent third-party installation and pentest are not established. The public prerelease has been published; stable v1.0.0 remains gated. The maintainer uses the existing production project linked to GitHub (`main`, root `src`), with no separate mandatory Cleanroom stage or custom CI/CD workflow. Review changes and preserve rollback capability before deployment.
