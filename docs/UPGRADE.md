@@ -1,6 +1,6 @@
 # Manual upgrade and rollback / Aktualizacja i powrót
 
-Runtime `.3` passed the documented acceptance scope and is deployed on the maintainer's existing production project through GitHub. The maintainer uses `main` with Vercel root `src`, without a mandatory separate Cleanroom deployment. Do not replace a healthy production version merely because this documentation is newer.
+Stable runtime `1.0.0` is published and was verified on the maintainer's existing production project through GitHub. Start upgrades from a verified release tag/archive; main may contain newer documentation. The maintainer uses `main` with Vercel root `src`, without a mandatory separate Cleanroom deployment. Do not replace a healthy production version merely because this documentation is newer.
 
 ## Before an upgrade
 
@@ -15,10 +15,10 @@ If the new version fails, stop new sends, read status for any in-flight operatio
 
 After an actual credential compromise, rotate affected credentials through the appropriate provider, invalidate grants/sessions as supported and reconnect. This is separate from ordinary deployment. Document the incident without exposing old or new credentials.
 
-## Reliability candidate `.4`
+## Reliability policy introduced in `.4`
 
 Review [the changed read deadline policy](RELIABILITY.md) before upgrading. Keep the existing deployment and stable origin available for rollback. Confirm the new version and the existing 19-tool contract, diagnostics and ordinary read operations after deployment. No credentials or send flags should change. No mandatory Cleanroom stage is introduced.
 
 ## Stable 1.0.0
 
-The stable version retains the .4 read deadlines, owner approval, and 19-tool contract. Verify the exact version, deployment alias and diagnostics, and keep .4 as the rollback target. Do not change secrets or enable sending as part of the upgrade.
+The stable version retains the .4 read deadlines, owner approval, and 19-tool contract. Stable v1.0.0 production passed version, alias and diagnostic checks; .4 is a verified previous rollback target for this release. For subsequent upgrades, retain the immediately preceding healthy deployment. Do not move published Git tags when rolling back. Do not change secrets or enable sending as part of the upgrade.

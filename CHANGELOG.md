@@ -1,10 +1,11 @@
 # Changelog
 
-## 1.0.0 — stable release
+## 1.0.0 — stable release (2026-12-06)
 
 - Promote the accepted .4 implementation without changing mail transport, authorization or retry behavior.
 - Update runtime version and release-stage metadata, installation instructions and acceptance evidence.
 - Retain the 19-tool contract and all owner approval boundaries. The maintainer accepts the documented residual risks; independent penetration testing and independent user installation are not claimed.
+- Published [v1.0.0](https://github.com/michalpelc/wp-mail-mcp/releases/tag/v1.0.0) after 547/547 pinned tests, OSV 34/34 with no matches, archive verification 91/91 and production diagnostics 19/19 + 14/14. Plain-message SMTP/Sent acceptance was on .4; no fresh recipient-side or attachment delivery claim for 1.0.0.
 
 ## 0.9.0-rc.5.2.4 — read reliability and redacted diagnostics
 
@@ -19,13 +20,13 @@
 - Retain existing MIT notice and dependency inventory; remove historical private-review artifacts from the distribution while preserving the original private backup.
 - No runtime change, deploy, SMTP submission, GitHub push or stable release.
 
-## 0.9.0-rc.5.2.3 — RC7/RC9 offline hardening candidate (not deployed or released)
+## 0.9.0-rc.5.2.3 — RC7/RC9 offline hardening (later published as prerelease)
 
 - Permanently disable historical direct REST SMTP, including when its old enable flag is set incorrectly. The external legacy REST boundary was already closed; this adds defense in depth.
 - Use the actual ASGI router path for the legacy external boundary rather than a URL reconstructed from Host data.
 - Reject oversized attachment approval forms as invalid (HTTP 400) before provider I/O instead of reporting an uncertain delivery.
 - Add integrated synthetic WP-only, ChatGPT-only and mixed attachment acceptance, including browser route checks, signed-link integrity, replay, expiry, SMTP/Sent simulation and hostile request tests. Do not equate these with live owner approval.
-- RC7-002 live root cause remains unconfirmed. Keep the 300-second expiry, HMAC, owner session, click proof, atomic claim and existing browser tab. No Sites, new services or publication.
+- RC7-002 live root cause remains unconfirmed. Keep the 300-second expiry, HMAC, owner session, click proof, atomic claim and existing browser tab. No Sites or new services; this hardening step itself did not publish the later prerelease.
 
 ## 0.9.0-rc.5.2.2 — RC7 read-only connection diagnostics (not released)
 

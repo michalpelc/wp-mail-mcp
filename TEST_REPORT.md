@@ -1,6 +1,6 @@
 # Acceptance report — final functional review (historical records below)
 
-Historical baseline: 2026-12-06, runtime `0.9.0-rc.5.2.3`. **Historical functional acceptance: PASS in the tested scope. Public prerelease: published on 2026-12-06; stable v1.0.0: HOLD.** Current `.4` candidate evidence is recorded at the end. The sections below preserve earlier evidence as history, including gates that were open at that time. The final section supersedes earlier status statements. Historical private records remain outside this source-only distribution.
+**Current disposition: stable v1.0.0 published and production verified on 2026-12-06.** See the final section for exact current evidence. Earlier candidate reports and HOLD decisions are retained below as historical records, not current release gates. Historical private records remain outside this source-only distribution.
 
 | Evidence | Version and scope | Result |
 |---|---|---|
@@ -76,7 +76,7 @@ This closes the actual mixed delivery scenario, not the root-cause investigation
 
 **Disposition:** the tested functional scope passes. Recommend a public prerelease using the exact tested version only after owner explicitly accepts these residual risks and authorizes public repository/release creation. Do not tag this as v1.0.0; stable release requires coordinated version change, fresh validation, and remaining gate disposition. No production change, new SMTP submission, or GitHub publication by this packaging step.
 
-## Production and public release disposition — 2026-12-06 (current status)
+## Historical .3 production and public prerelease disposition — 2026-12-06
 
 - The owner published the reviewed candidate as a public MIT prerelease on GitHub. The maintainer's existing production backend was updated to the same `.3` runtime, then deployed from the reviewed GitHub `main` commit with Vercel root `src` and Python 3.12. All 19 MCP contracts and 14 diagnostic groups passed; SMTP authentication and NOOP passed, and read-only access to the existing mailbox was verified. No production SMTP submission was performed in those checks. The production synthetic-thread fixture was incomplete; prior isolated acceptance remains the evidence for that scenario.
 - Native in-chat approval (formerly RC8) is removed from scope. Browser-owner approval remains mandatory. The maintainer no longer requires a separate Cleanroom deployment stage; historical test evidence is retained. The intended daily client is the existing production plugin. No private deployment identifiers or credentials are recorded here.
@@ -100,3 +100,15 @@ Runtime `0.9.0-rc.5.2.4` includes the shared read deadline and fixed-category re
 - Version 1.0.0 changes release metadata and documentation, not the transport or security mechanisms. Fresh pinned regression and final production checks are required before publication.
 
 - Fresh stable-source pinned regression: 547/547 PASS, no errors or skips, Python 3.12.16, 34/34 runtime pins. OSV at 2026-12-06T15:49:04.865976+00:00: 34/34 queried, no matches. Final deployment and release publication remain separate verification steps.
+
+## Published stable release and production acceptance — 2026-12-06
+
+- Stable GitHub release [v1.0.0](https://github.com/michalpelc/wp-mail-mcp/releases/tag/v1.0.0) was published at 15:56:16 UTC, non-draft and non-prerelease, targeting commit `8853fed3a611857ec17a6285b9e2896771cdc531`. The stable tested tree is `a6854bf4766df8fda2ba4764841b2005d2de73b1`. The tagged source and release assets are immutable release records; subsequent documentation commits on main are not part of this archive.
+- Clean pinned regression: 547/547 passed in 11.22 s on Python 3.12.16, no failures/errors/skips; 34/34 exact runtime pins and pip check PASS. OSV 34/34 queried with no matching advisories at 2026-12-06T15:49:04.865976Z. This is a dated package-version scan, not a penetration test or supply-chain guarantee.
+- The source ZIP was verified against 91 manifest entries (92 files, 38 runtime files). GitHub's uploaded asset digest matches the verified ZIP: SHA-256 `4288487f3c744f207a49012a651ce20001126b95ef8397217ede54f1d145b482`. Use the release-specific [ZIP](https://github.com/michalpelc/wp-mail-mcp/releases/download/v1.0.0/WP-Mail-1.0.0.zip) and [checksum](https://github.com/michalpelc/wp-mail-mcp/releases/download/v1.0.0/WP-Mail-1.0.0.zip.sha256), not a moving main archive. Neither constitutes a publisher signature.
+- Vercel production deployed the exact stable commit from GitHub main, with the stable alias assigned and READY. Authenticated existing plugin reported version 1.0.0 and release_stage stable; MCP contract 19/19 and diagnostic groups 14/14 passed, SMTP authenticated and NOOP passed, read access verified. No message was sent by diagnostics. The production synthetic-thread fixture was missing; earlier isolated thread acceptance is historical evidence, not a new production pass. The inspected deployment warning/error/fatal log window had no matching entries.
+- Final actual send: on .4 (same transport and security mechanisms as 1.0.0), explicit owner approval, SMTP accepted, zero refused recipients, one matching Sent message found independently. No independent recipient-mailbox receipt or new live attachment delivery was verified in this final test. Earlier three-mode delivery evidence remains historical. No SMTP retry was performed.
+- GitHub default-branch protection was verified active, denying deletion and force pushes without bypass actors. The test plugin was uninstalled; existing isolated recovery infrastructure was retained. No production secrets or provider credentials are included here.
+- Owner accepted the absence of independent pentest and independent user installation and the unknown root causes of earlier intermittent approval/502 incidents. Bounded read response/retry policy is not a hard real-time cancellation of all underlying work. The accepted release is not a security certification or universal Plus-eligibility claim.
+
+**Release decision: published stable v1.0.0 in the accepted scope.** Future changes require risk-appropriate regression and explicit release approval; never move the existing tags or replace release assets silently.

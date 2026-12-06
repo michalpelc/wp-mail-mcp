@@ -1,6 +1,6 @@
 # Read reliability and diagnostics
 
-Runtime `1.0.0` (policy introduced in `0.9.0-rc.5.2.4`) changes read execution budgets and redacted diagnostic logging. The previously accepted `.3` prerelease and historical evidence are retained. The change does not add a new MCP tool, hosting provider, mailbox privilege or approval mechanism.
+Published stable runtime `1.0.0` retains the read execution budgets and redacted diagnostic logging introduced in `0.9.0-rc.5.2.4`. The previously accepted `.3` prerelease and historical evidence are retained. The change does not add a new MCP tool, hosting provider, mailbox privilege or approval mechanism.
 
 ## Deadline policy
 
@@ -15,3 +15,5 @@ Runtime `1.0.0` (policy introduced in `0.9.0-rc.5.2.4`) changes read execution b
 The `wp_mail.reliability` logger emits fixed component, reason and operation categories, bounded HTTP status/attempt numbers and elapsed milliseconds where available. Categories distinguish read retries/deadlines, IMAP connect/login/command problems, Redis transport timeout/storage failure and attachment approval format/signature/cipher/record/pending mismatches. Fernet decryption errors cannot prove whether a token is expired or invalid. No mail text, message identifiers, headers, addresses, tokens, signed URLs, raw exception messages or stack traces are added by these events. Platform logging/retention is separate; review it in your own project.
 
 These diagnostics assist investigation of future failures. They do not prove the cause of previous HTTP 502 or signature/expiry incidents. The approval TTL and all cryptographic/owner checks remain unchanged. Do not retry an uncertain delivery; check the status and the mailbox first.
+
+The stable pinned regression passed 547/547 cases and production diagnostics passed 14/14 groups. This does not establish a hard real-time limit or identify the root causes of historical incidents. See [acceptance report](../TEST_REPORT.md) for the distinction between local, historical live, and current production evidence.

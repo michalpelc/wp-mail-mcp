@@ -48,4 +48,6 @@ The additional local audit and deadline tests bring the expected full pinned sui
 
 ## Stable 1.0.0
 
-The pinned suite remains 547 cases; run it against the versioned source and verify the manifest and advisory results. The owner-approved .4 plain-message test was accepted by SMTP and one matching Sent copy was independently observed; recipient mailbox receipt was not independently confirmed. Attachment delivery evidence is historical. Do not interpret diagnostics as an SMTP submission.
+The published v1.0.0 pinned suite passed 547/547 cases on Python 3.12.16 with all 34 runtime pins and zero failures/errors/skips. Run it against the intended source for each future release and verify the manifest and advisory results. The owner-approved .4 plain-message test was accepted by SMTP and one matching Sent copy was independently observed; recipient mailbox receipt was not independently confirmed. Attachment delivery evidence is historical. Do not interpret diagnostics as an SMTP submission.
+
+Production stable 1.0.0 checks passed the 19-tool contract, 14 diagnostic groups, SMTP authentication/NOOP and ordinary read access. The production synthetic-thread fixture was missing, so do not mark that scenario as a new pass. See [current release evidence](../TEST_REPORT.md#published-stable-release-and-production-acceptance--2026-12-06). For documentation-only commits, verify the manifest and unchanged runtime/test blobs, then confirm deployment version and smoke diagnostics.

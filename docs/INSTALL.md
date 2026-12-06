@@ -2,7 +2,9 @@
 
 [Polska wersja](INSTALL.pl.md) · [Platform eligibility](PLATFORM.md) · [Current test evidence](../TEST_REPORT.md)
 
-**Version 1.0.0.** Before creating any external resources, verify the client exposes the supported custom MCP setup on your existing account. See PLATFORM.md; stop if unavailable. Vercel Hobby is for personal/non-commercial use, and Upstash Free quotas apply.
+**Version 1.0.0 — published stable release.** Before creating any external resources, verify the client exposes the supported custom MCP setup on your existing account. See PLATFORM.md; stop if unavailable. Vercel Hobby is for personal/non-commercial use, and Upstash Free quotas apply.
+
+Download the [official source ZIP](https://github.com/michalpelc/wp-mail-mcp/releases/download/v1.0.0/WP-Mail-1.0.0.zip) and [SHA-256 file](https://github.com/michalpelc/wp-mail-mcp/releases/download/v1.0.0/WP-Mail-1.0.0.zip.sha256) from the [release](https://github.com/michalpelc/wp-mail-mcp/releases/tag/v1.0.0). Verify the ZIP before extraction as described in section 8. The tagged release is fixed; main documentation may be newer.
 
 ## 1. Prerequisites
 
@@ -103,13 +105,13 @@ WP_PUBLIC_BASE_URL=https://mail-bridge.example.invalid python -m uvicorn app:app
 
 ## 8. Verify the release archive offline
 
-From a trusted copy of `scripts/verify_release.py`, run:
+Save the source ZIP and its checksum in the same folder. On macOS use `shasum -a 256 -c WP-Mail-1.0.0.zip.sha256`; on Linux use `sha256sum -c WP-Mail-1.0.0.zip.sha256`. Compare with the published digest through a trusted channel. From a trusted copy of `scripts/verify_release.py`, run:
 
 ```bash
 python scripts/verify_release.py path/to/release.zip --expected-version 1.0.0
 ```
 
-This uses only Python standard-library modules, checks every declared member without extraction, rejects ambiguous paths and extra members, and verifies SHA-256. It does not deploy, contact an API, or verify a cryptographic publisher signature. Only manually deploy `src/` after verifying the selected project, stable public base URL and current rollback target. Existing production secrets remain in production. No new service or CI/CD is required.
+This uses only Python standard-library modules, checks every declared member without extraction, rejects ambiguous paths and extra members, and verifies SHA-256. It does not deploy, contact an API, or verify a cryptographic publisher signature. Deploy only `src/` after verifying the selected project, stable public base URL and current rollback target. For optional native Git integration, set Root Directory to `src` and review all commits to the configured production branch before pushing. Existing production secrets remain in production. No new service or CI/CD is required.
 
 ## Upgrade notes (RC5.2 and later)
 

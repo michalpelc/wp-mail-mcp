@@ -6,7 +6,7 @@ Dotyczy wersji `1.0.0`. Nie podłączaj na początku ważnej skrzynki. Przed utw
 
 ## 1. Przygotowanie lokalne
 
-Pobierz zweryfikowane archiwum, zachowaj sumę SHA-256 i rozpakuj do nowego katalogu. Zainstaluj Python 3.12, Git (opcjonalnie), Vercel CLI z oficjalnego źródła, Node.js i Lua lub texlua do odpowiednich testów. W terminalu macOS/Linux, z katalogu projektu:
+Pobierz [oficjalne archiwum ZIP](https://github.com/michalpelc/wp-mail-mcp/releases/download/v1.0.0/WP-Mail-1.0.0.zip) i [plik SHA-256](https://github.com/michalpelc/wp-mail-mcp/releases/download/v1.0.0/WP-Mail-1.0.0.zip.sha256) z [wydania v1.0.0](https://github.com/michalpelc/wp-mail-mcp/releases/tag/v1.0.0). W katalogu pobierania sprawdź sumę poleceniem `shasum -a 256 -c WP-Mail-1.0.0.zip.sha256` (macOS) lub `sha256sum -c WP-Mail-1.0.0.zip.sha256` (Linux). Użyj zaufanej kopii skryptu `scripts/verify_release.py` do weryfikacji manifestu z parametrem `--expected-version 1.0.0`. Rozpakuj zweryfikowaną paczkę do nowego katalogu. Dokumentacja na main może być nowsza od niezmiennego tagu. Zainstaluj Python 3.12, Git (opcjonalnie), Vercel CLI z oficjalnego źródła, Node.js i Lua lub texlua do odpowiednich testów. W terminalu macOS/Linux, z katalogu projektu:
 
 ```sh
 python3.12 -m venv .venv
@@ -94,6 +94,6 @@ Dopiero po akceptacji odczytu możesz włączyć `WP_OWNER_APPROVED_SEND_ENABLED
 
 ## 8. Bezpieczna aktualizacja
 
-Zobacz [UPGRADE.md](UPGRADE.md). Nie zmieniaj rutynowo sekretów ani originu i nie usuwaj działającego połączenia. Przy błędach: [TROUBLESHOOTING.md](TROUBLESHOOTING.md). Przed rzeczywistą publikacją: [RELEASE_PUBLICATION.md](RELEASE_PUBLICATION.md).
+Zobacz [UPGRADE.md](UPGRADE.md). Nie zmieniaj rutynowo sekretów ani originu i nie usuwaj działającego połączenia. Przy błędach: [TROUBLESHOOTING.md](TROUBLESHOOTING.md). Informacje o wydaniu i przyszłych publikacjach: [RELEASE_PUBLICATION.md](RELEASE_PUBLICATION.md).
 
 Kliknięcie linku bezpośredniej wysyłki w uwierzytelnionej przeglądarce jest zatwierdzeniem i może natychmiast wysłać wiadomość. Nie otwieraj go wyłącznie w celu podglądu.

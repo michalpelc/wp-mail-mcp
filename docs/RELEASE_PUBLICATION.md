@@ -1,37 +1,23 @@
-# Manual GitHub publication checklist
+# Release and maintenance checklist
 
-**Public prerelease `v0.9.0-rc.5.2.3` was published on 2026-12-06.** The subsequent .4 runtime was accepted on the maintainer's production project. Version 1.0.0 changes release metadata, tests and documentation; publish only after fresh validation and production verification. The selected MIT license and author notice are retained. This checklist describes future releases; a source archive is not permission to publish.
+**Stable v1.0.0 is published and production verified (2026-12-06).** The earlier .3 prerelease is retained. The stable release is not a security certification or guarantee of availability on every account.
 
-## Required before publication
+## Published release record
 
-- Resolve or explicitly agree release scope for every open gate in [TEST_REPORT.md](../TEST_REPORT.md), including the unexplained earlier RC7-002 approval failures and transient read errors. All three live delivery modes, owner-device download, and 493/493 pinned-runtime tests passed in the documented scope. The 34-pin OSV scan completed without matches on 2026-12-05. For a prerelease, document and explicitly accept the absence of independent-user installation and independent pentest and the remaining reliability risks; refresh advisory results if stale and complete final source/licensing review. For stable release, close or explicitly disposition all remaining gates.
-- Verify no private environment files, deployment identities, mail/attachments, secret material or signed URLs are included. Review Git history separately; a source scan does not inspect history. Only use synthetic fixtures. Verify the archive and record its digest; manifest is not a signature.
-- Obtain explicit owner permission for repository creation, author identity and public release. Stable v1.0.0 requires a coordinated runtime/version/test/documentation change and fresh acceptance. Do not tag this candidate v1.0.0. A public prerelease also requires explicit approval.
-- Retain `.env.example`, MIT notice, third-party notices, tests, current documentation, and source. No custom CI/CD workflow is required. The maintainer uses Vercel's Git integration with root `src`; a push to the production branch can trigger a deployment. Restrict changes to trusted contributors and verify the exact commit before promotion. No credentials in Git configuration/remote URLs.
+- [GitHub Release v1.0.0](https://github.com/michalpelc/wp-mail-mcp/releases/tag/v1.0.0) — non-prerelease, published 2026-12-06 at 15:56:16 UTC.
+- Release commit: `8853fed3a611857ec17a6285b9e2896771cdc531`; tested tree: `a6854bf4766df8fda2ba4764841b2005d2de73b1`.
+- [Verified source archive](https://github.com/michalpelc/wp-mail-mcp/releases/download/v1.0.0/WP-Mail-1.0.0.zip) and [checksum](https://github.com/michalpelc/wp-mail-mcp/releases/download/v1.0.0/WP-Mail-1.0.0.zip.sha256). Archive SHA-256: `4288487f3c744f207a49012a651ce20001126b95ef8397217ede54f1d145b482`.
+- 547/547 pinned regression, 34/34 runtime pins, OSV no matches, 91/91 manifest files, production MCP contract 19/19 and diagnostics 14/14. See [acceptance report](../TEST_REPORT.md).
+- Owner accepted the documented remaining independent-validation and historical root-cause risks. Real SMTP/Sent acceptance was on .4; attachment delivery evidence is historical.
 
-## When approved (commands illustrative only)
+## Before future releases
 
-Create a new private repository in the intended GitHub account. Extract the verified source archive to a clean directory, review the complete staged diff, license, author identity and secrets scan before any commit.
+1. Review the intended scope, dependency alerts, source/licensing and any residual risks; get explicit release approval. Use synthetic fixtures only. Do not include real mailbox data, secrets, signed URLs or private deployment identities in source or logs. Review Git history separately from a source scan.
+2. Follow [testing](TESTING.md). Use Python 3.12 with exact pins, run pip check and the complete suite without unexplained skips, refresh advisory evidence and verify the manifest. Review runtime changes before pushing: the maintainer's protected main branch deploys to Vercel automatically with root `src`. Preserve the previous healthy deployment. No custom CI/CD workflow is required.
+3. Coordinate version metadata, tests, documentation and changelog for the new version. Use Semantic Versioning: patch for compatible fixes, minor for compatible features, major for incompatible changes. Verify the reviewed commit and runtime on the intended production alias before formal stable publication. No credentials in Git remote URLs.
+4. Generate a files-only source ZIP (manifest paths and MANIFEST.json, no extra directory entries or local environment files) and verify it using a trusted `scripts/verify_release.py`. Record SHA-256; a manifest or checksum is not a publisher signature. Attach the ZIP and checksum to the release.
+5. Publish the exact reviewed commit with a new tag; mark prerelease only for a candidate. A Git push alone does not publish a release. Do not move existing tags or silently overwrite published assets, including .3 and v1.0.0. If only main documentation changes, keep the published archive and tag unchanged. Review final public documentation for accurate platform eligibility, browser approval and validation limits.
 
-```sh
-git init -b main
-git add --all
-git status --short
-git diff --cached --stat
-# Inspect the full staged diff locally; do not publish secrets.
-# Configure and verify your own author identity.
-git commit -m "Initial reviewed WP Mail MCP release"
-# Substitute the actual approved repository URL:
-git remote add origin <approved-repository-url>
-git push -u origin main
-```
+## Maintenance
 
-Only after separate public-release approval, change visibility and create the matching tag/release with the reviewed source and checksum. Configure deployments only with separate approval and verify the intended production target. Check that the published README describes platform eligibility, browser approval and residual risks accurately. Do not claim security certification or universal Plus support.
-
-## Subsequent `.4` candidate
-
-The original `.3` tag remains immutable. The `.4` candidate on main must pass the pinned regression and a fresh advisory check before an authorized production push. A successful code push does not publish a stable release or establish independent acceptance.
-
-## Stable 1.0.0
-
-Retain the immutable .3 tag. Publish v1.0.0 as a non-prerelease only from the verified stable commit, with source archive and SHA-256 if available. A successful Git push does not itself publish a GitHub Release. The owner accepted the remaining risks on 2026-12-06. Do not claim independent testing or guaranteed Plus availability.
+Follow [upgrade/rollback](UPGRADE.md), [security](../SECURITY.md), and [read reliability](RELIABILITY.md). Keep production secrets private and isolated. Stop on uncertain delivery; never automatically resend. Independent penetration testing and independent third-party account installation remain unverified. Reassess accepted risks for subsequent releases.

@@ -19,6 +19,7 @@ Never post a signed URL, raw token, file contents, credentials or message body t
 | `Attachment approval expired or invalid` / 410 | Approval lifetime is 300 seconds; expired/unknown reference is not proof of delivery or non-delivery. Search exact subject in Sent and receiving mailbox, then prepare a fresh draft only if non-delivery is established and owner approves. |
 | Browser tab does not close | Browser policy may prevent automatic close; check explicit result and status separately, close manually if appropriate. |
 | SMTP accepted but Sent failed | Delivery may have happened. Do not resend. Inspect status and recipient; handle Sent reconciliation separately. |
+| Read deadline / MCP 504 | The allowlisted read exceeded its response/retry budget. Request a smaller page or retry the same cursor manually; preserve scan coverage and errors. Inspect fixed-category reliability events, without message content or raw exceptions. See [RELIABILITY.md](RELIABILITY.md). |
 | Timeout/502/503 during sending | Treat outcome as uncertain; read delivery status and recipient/Sent evidence before considering any new draft. No automatic retry. |
 | 429 or provider quota | Reduce workload; respect provider limits and terms. Do not bypass rate limits or automatically upgrade. |
 | Password required/invalid, no text layer | Use only the known correct password for your own document. A scanned PDF may need separate approved OCR; no password guessing. |

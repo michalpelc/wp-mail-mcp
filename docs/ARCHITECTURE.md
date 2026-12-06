@@ -21,8 +21,8 @@ FastAPI /mcp-mail (src/app.py + release_candidate.py)
 
 - `app.py`, `mail_v04_core.py`: IMAP, MIME, legacy internal bridge, attachment and archive processing.
 - `mail_oauth_v05.py`, `mcp_oauth.py`, `owner_session.py`: OAuth, owner identity and Redis REST; request-local token validation and browser sessions.
-- `mail_mcp_v05.py`, `mail_v052.py` through `mail_v069.py`: historical registration layers preserving client compatibility, schemas and browser controls. Some historical constants remain internal, while the outer release layer identifies the current candidate.
-- `smart_search.py`, `search_resilience.py`, `fault_isolation.py`: decoded header matching, bounded pagination, thread relationships, fault isolation.
+- `mail_mcp_v05.py`, `mail_v052.py` through `mail_v069.py`: historical registration layers preserving client compatibility, schemas and browser controls. Some historical constants remain internal, while the outer release layer identifies the current runtime version (1.0.0).
+- `smart_search.py`, `search_resilience.py`, `fault_isolation.py`, `read_guard.py`: decoded header matching, bounded pagination, thread relationships, fault isolation, shared read deadlines and redacted diagnostics.
 - `release_controls.py`, `attachment_images.py`, `file_input_compat.py`, `attachment_release.py`: bounded attachment processing and capability-based downloads; native image and file URL compatibility.
 - `owner_send.py`, `owner_send_once.py`, `chat_file_send.py`, `large_attachment_send.py`, `unified_send.py`, `sent_sync.py`, `release_070.py`: owner-approved delivery, temporary verified attachment streams, SMTP and Sent synchronization.
 - `release_candidate.py`, `release_readiness.py`, `release_080.py`: outer release behavior, diagnostic contract and resilience tests.
@@ -58,4 +58,17 @@ sequenceDiagram
   C->>B: Read delivery status
 ```
 
-Browser-owner approval is the supported sending design; native in-chat approval is out of scope. The maintainer's production instance is linked to GitHub (`main`, root `src`) and uses the existing single production MCP plugin. Native Git integration is optional for other installations; no Sites or custom CI/CD component is required. Cleanroom is retained only as historical test evidence and optional recovery infrastructure, not a required maintainer deployment stage. Client read scope is not a send authorization. Diagram is conceptual; external integrations and limits vary. See [current evidence](../TEST_REPORT.md).
+Browser-owner approval is the supported sending design; native in-chat approval is out of scope. The maintainer's production instance is linked to GitHub (`main`, root `src`) and uses the existing single production MCP plugin. Native Git integration is optional for other installations; no Sites or custom CI/CD component is required. The test plugin was uninstalled after acceptance; Cleanroom infrastructure is retained only for historical evidence and optional recovery, not a required maintainer deployment stage. Client read scope is not a send authorization. Diagram is conceptual; external integrations and limits vary. See [current evidence](../TEST_REPORT.md).
+
+## Maintainer deployment and runtime flows
+
+```mermaid
+flowchart TD
+  G[GitHub protected main] -->|Native Git deployment| V[Vercel production FastAPI MCP]
+  C[Compatible ChatGPT MCP client] -->|HTTPS and OAuth| V
+  O[Owner browser] -->|Explicit send approval| V
+  V -->|IMAP and approved SMTP| W[WP Poczta]
+  V -->|REST authorization and idempotency| R[Dedicated Upstash Redis]
+```
+
+GitHub is the deployment source, not a mail-processing hop. The tagged release is immutable; main documentation may evolve without a new runtime version. See [release record](RELEASE_PUBLICATION.md).

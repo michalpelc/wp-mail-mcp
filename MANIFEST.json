@@ -13,8 +13,8 @@
     },
     {
       "file": "CHANGELOG.md",
-      "size": 10141,
-      "sha256": "c4a9c69df32654d1eb8bf0bfc78342b4861015e30de9989c4947e647d8454bf9"
+      "size": 10519,
+      "sha256": "bd62bd90f345057fde0ba7f6f7f1bb310034eb0011fc5042ec884142ad9949e8"
     },
     {
       "file": "CONTRIBUTING.md",
@@ -28,23 +28,23 @@
     },
     {
       "file": "README.md",
-      "size": 5387,
-      "sha256": "e5fb3a6705800f426c911b7cc6d440fe27d8128167b76713103602ad98c9b755"
+      "size": 5865,
+      "sha256": "97663c121150849a2ec5daefc655f438a173095c39fe9c699687073c3e5a682c"
     },
     {
       "file": "README.pl.md",
-      "size": 3923,
-      "sha256": "ed71287937b016d7d5e450f262f0a9a091c0281c0cd3b2f863ea58c4024cda49"
+      "size": 4306,
+      "sha256": "fab02459b32346f42c3e180f45952bd258b8d7061f4d4eb17855ff02dc1fe7fe"
     },
     {
       "file": "SECURITY.md",
-      "size": 6131,
-      "sha256": "1892965ac7d6cda039b0c359c215227261363953db9fdd3cddf8de28cc3e5168"
+      "size": 6930,
+      "sha256": "4ce14b8465a0799b57c86e1f1766433881f5014e62b8b776888ef80513908759"
     },
     {
       "file": "TEST_REPORT.md",
-      "size": 16381,
-      "sha256": "72d03a1a7b2d38b93c6b247096ef336425c8b8176fd32a23d1c7ee61abc97c18"
+      "size": 19330,
+      "sha256": "3aed6cbcdb6ffd09ccbfde32e54d4c18dca3531a56d8027276c56dda957bb530"
     },
     {
       "file": "THIRD_PARTY_NOTICES.md",
@@ -53,8 +53,8 @@
     },
     {
       "file": "docs/ARCHITECTURE.md",
-      "size": 4884,
-      "sha256": "7cc261d5ab06e363177d505a89d4b7adae398928127f67af9d5c457da419179c"
+      "size": 5593,
+      "sha256": "6b56e1079944e9776e6d5f1486c0d5c83d1bec1e9abcbef17244f5129f87bf19"
     },
     {
       "file": "docs/CHATGPT_COMPAT.md",
@@ -68,13 +68,13 @@
     },
     {
       "file": "docs/INSTALL.md",
-      "size": 13126,
-      "sha256": "8b5bd4588c930099e57f995263ce54d07db74763181361068c8efdcd6eafce06"
+      "size": 13955,
+      "sha256": "f1d0b418a95acce4a4b676c608682780512b089a01ae2c77c42e0ff58dc55c2a"
     },
     {
       "file": "docs/INSTALL.pl.md",
-      "size": 7245,
-      "sha256": "2b9f7c7ffe1a375050c82a07d32b3b5e539504c17701082bd918ab932dacad9f"
+      "size": 7877,
+      "sha256": "2bd3f0ecc8a36bfa9b6f1b334b29838a29a66d2d154dadc5bf9c7254dac72c21"
     },
     {
       "file": "docs/PLATFORM.md",
@@ -83,18 +83,18 @@
     },
     {
       "file": "docs/RELEASE_PUBLICATION.md",
-      "size": 3831,
-      "sha256": "31daa7aa808e4ad009cfa383d40401f49b76c19f921383f41a40793750f525c5"
+      "size": 3369,
+      "sha256": "d87c6ee687b79c215f0bf2e24e9d8530bdc2140c1e26617efba8d6db57316eea"
     },
     {
       "file": "docs/RELIABILITY.md",
-      "size": 2984,
-      "sha256": "1ec27c11079bf138f70e40cdf279a210e0c515da44cbd14c9339f63ba5bed8a3"
+      "size": 3323,
+      "sha256": "27a00989753d6d51aa7023dfca5d8d12addc984f47bed3a811e04010ddddc550"
     },
     {
       "file": "docs/TESTING.md",
-      "size": 5374,
-      "sha256": "f172961f4054c08b8da45bca8152226cd47990ff99462414c232fc143411394d"
+      "size": 5977,
+      "sha256": "1c617ac45f7699f0abe0fd2019f501afda302eafde6697b64c46358c6d006029"
     },
     {
       "file": "docs/TOOLS.json",
@@ -103,18 +103,18 @@
     },
     {
       "file": "docs/TROUBLESHOOTING.md",
-      "size": 3587,
-      "sha256": "97eaec89ec1e004dbd274feb52f5d3b346a5be9be536b7a6a70acc5524fa81af"
+      "size": 3891,
+      "sha256": "d2531719b865dbc7ef64ed0fa565cbc78f50f836a52c219dde9796a6c2b4173f"
     },
     {
       "file": "docs/UPGRADE.md",
-      "size": 3226,
-      "sha256": "e626186612f77d151ec54d1f283f5b90f6c8dc2f3219faed12c74b34758c720d"
+      "size": 3474,
+      "sha256": "2ecf6bdf55e65e158eeee0eb2aab56ef3b8616d4a0df3566a38ca0e4e289573a"
     },
     {
       "file": "docs/USAGE.md",
-      "size": 3510,
-      "sha256": "338c52afc1f337f67fbbaf7dd0e63539a73e49befdfe6987aff445e767d45b19"
+      "size": 3887,
+      "sha256": "c30392018000670dec61d7ee17dc323147fade3858fdfa128f823e5d51c512e7"
     },
     {
       "file": "requirements-test.txt",
