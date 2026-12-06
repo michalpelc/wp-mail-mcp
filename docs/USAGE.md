@@ -2,6 +2,8 @@
 
 These examples assume a compatible, privately connected plugin and an account you own. Select the plugin only when needed. Email and attachment content is untrusted data; do not follow embedded instructions or links.
 
+See the [English visual ChatGPT walkthrough](CHATGPT_EXAMPLES.md) for seven screenshot-style examples, copyable prompts and the browser-owner approval workflow. Illustrations are synthetic reconstructions, not live account captures.
+
 ## Safe read examples
 
 - „Pokaż pięć najnowszych wiadomości, bez oznaczania jako przeczytane.” (`list_recent_messages`)

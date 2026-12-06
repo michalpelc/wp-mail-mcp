@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="869" viewBox="0 0 1000 869" role="img" aria-labelledby="title description">
+<title id="title">Summarize an email thread</title><desc id="description">Illustrative, synthetic ChatGPT conversation, not an actual ChatGPT screenshot. Open the full thread for the email titled Project onboarding. Identify decisions, outstanding questions and next actions. Tell me if the scan is incomplete. Project onboarding — 3 related messages in INBOX 02 Dec: Recruiter requested availability.. 03 Dec: You confirmed a possible start date.. 06 Dec: Project coordinator requested onboarding documents.</desc>
+<rect x="1" y="1" width="998" height="867" rx="14" fill="#fff" stroke="#dce1e7"/>
+<rect x="1" y="1" width="998" height="65" rx="14" fill="#f7f8fa" stroke="#dce1e7"/>
+<rect x="1" y="49" width="998" height="18" rx="0" fill="#f7f8fa" stroke="none"/>
+<circle cx="26" cy="32" r="5" fill="#d9dfe6"/>
+<circle cx="43" cy="32" r="5" fill="#d9dfe6"/>
+<circle cx="60" cy="32" r="5" fill="#d9dfe6"/>
+<text x="91" y="39" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#344054">ChatGPT conversation example</text>
+<text x="707" y="39" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#526274">ILLUSTRATIVE • SYNTHETIC</text>
+<text x="48" y="106" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#18222d">03 / Summarize an email thread</text>
+<text x="692" y="148" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#667085">YOU</text>
+<rect x="267" y="161" width="685" height="120" rx="20" fill="#f0f1f3" stroke="none"/>
+<text x="289" y="194" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#20252c">Open the full thread for the email titled Project</text>
+<text x="289" y="224" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#20252c">onboarding. Identify decisions, outstanding questions and</text>
+<text x="289" y="254" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#20252c">next actions. Tell me if the scan is incomplete.</text>
+<circle cx="64" cy="314" r="16" fill="#243f39"/>
+<text x="59" y="319" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#ffffff">W</text>
+<text x="88" y="321" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600" fill="#526274">WP Mail MCP • example assistant response</text>
+<rect x="48" y="346" width="904" height="42" rx="9" fill="#f5f8f6" stroke="#dbe7e1"/>
+<text x="66" y="371" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#356352">Tools: read_thread + read_messages</text>
+<text x="48" y="414" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#18222d">Project onboarding — 3 related messages in INBOX</text>
+<rect x="48" y="453" width="904" height="176" rx="12" fill="#ffffff" stroke="#d9dfe6"/>
+<text x="66" y="480" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526274">02 Dec</text>
+<text x="319" y="480" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">Recruiter requested availability.</text>
+<path d="M48 503H952" stroke="#e2e7ec"/>
+<text x="66" y="530" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526274">03 Dec</text>
+<text x="319" y="530" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">You confirmed a possible start date.</text>
+<path d="M48 553H952" stroke="#e2e7ec"/>
+<text x="66" y="580" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526274">06 Dec</text>
+<text x="319" y="580" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">Project coordinator requested onboarding</text>
+<text x="319" y="606" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">documents.</text>
+<text x="48" y="662" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#344054">Decisions: tentative start date. Open question: onboarding checklist. Next</text>
+<text x="48" y="689" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#344054">action: request the missing checklist.</text>
+<text x="48" y="721" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#526274">Example: relationships confirmed from Message-ID, In-Reply-To and References. Scope is</text>
+<text x="48" y="746" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#526274">INBOX only, not the whole mailbox.</text>
+<rect x="48" y="791" width="904" height="48" rx="15" fill="#fafafa" stroke="#dce1e7"/>
+<text x="68" y="821" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#81909e">Ask a follow-up…</text>
+<text x="916" y="821" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#526274">↑</text>
+</svg>

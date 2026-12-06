@@ -8,7 +8,13 @@ Prywatna integracja Poczty WP z kompatybilnym klientem MCP. Python/FastAPI, Verc
 
 [English](README.md) · [Instalacja PL](docs/INSTALL.pl.md) · [Instalacja EN](docs/INSTALL.md) · [Architektura](docs/ARCHITECTURE.md) · [Bezpieczeństwo](SECURITY.md) · [Rozwiązywanie problemów](docs/TROUBLESHOOTING.md) · [Wyniki testów](TEST_REPORT.md)
 
-[Przykłady użycia](docs/USAGE.md)
+[Przykłady użycia](docs/USAGE.md) · [**Wizualny przewodnik po ChatGPT (EN)**](docs/CHATGPT_EXAMPLES.md)
+
+## Zobacz, jak korzystać z pluginu
+
+![Ilustracyjny przykład odczytu poczty w ChatGPT](docs/images/chatgpt/01-inbox.svg)
+
+*Przykład demonstracyjny z syntetycznymi danymi, nie zrzut rzeczywistej rozmowy.* [Siedem anglojęzycznych scenariuszy z ilustracjami i gotowymi promptami](docs/CHATGPT_EXAMPLES.md).
 
 ## Funkcje
 

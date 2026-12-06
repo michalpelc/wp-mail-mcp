@@ -8,7 +8,13 @@ Private, single-owner bridge between WP Poczta and a compatible MCP client, usin
 
 [Polski](README.pl.md) · [Install](docs/INSTALL.md) · [Install in Polish](docs/INSTALL.pl.md) · [Architecture](docs/ARCHITECTURE.md) · [Security](SECURITY.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Current acceptance](TEST_REPORT.md)
 
-[Example prompts](docs/USAGE.md)
+[Example prompts](docs/USAGE.md) · [**ChatGPT visual walkthrough (English)**](docs/CHATGPT_EXAMPLES.md)
+
+## See it in action
+
+![Illustrative example of reading recent inbox messages](docs/images/chatgpt/01-inbox.svg)
+
+*Synthetic screenshot-style example, not a live ChatGPT capture.* [Explore all seven illustrated English workflows](docs/CHATGPT_EXAMPLES.md), including job search, threads, PDF attachments, browser approval and diagnostics.
 
 ## What it does
 

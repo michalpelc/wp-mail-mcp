@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="848" viewBox="0 0 1000 848" role="img" aria-labelledby="title description">
+<title id="title">Find and prioritize job opportunities</title><desc id="description">Illustrative, synthetic ChatGPT conversation, not an actual ChatGPT screenshot. Search my inbox for job opportunities received from November 30 through December 6, 2026. Follow all search pages, read relevant emails, and recommend which ones to answer. Draft replies only. I found three relevant opportunities in this example search. HIGH PRIORITY: Senior SDET — Java, REST APIs, hybrid. MEDIUM PRIORITY: QA Automation — Playwright, remote. REVIEW FIRST: Test Lead — salary and location not stated</desc>
+<rect x="1" y="1" width="998" height="846" rx="14" fill="#fff" stroke="#dce1e7"/>
+<rect x="1" y="1" width="998" height="65" rx="14" fill="#f7f8fa" stroke="#dce1e7"/>
+<rect x="1" y="49" width="998" height="18" rx="0" fill="#f7f8fa" stroke="none"/>
+<circle cx="26" cy="32" r="5" fill="#d9dfe6"/>
+<circle cx="43" cy="32" r="5" fill="#d9dfe6"/>
+<circle cx="60" cy="32" r="5" fill="#d9dfe6"/>
+<text x="91" y="39" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#344054">ChatGPT conversation example</text>
+<text x="707" y="39" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#526274">ILLUSTRATIVE • SYNTHETIC</text>
+<text x="48" y="106" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#18222d">02 / Find and prioritize job opportunities</text>
+<text x="692" y="148" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#667085">YOU</text>
+<rect x="267" y="161" width="685" height="150" rx="20" fill="#f0f1f3" stroke="none"/>
+<text x="289" y="194" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#20252c">Search my inbox for job opportunities received from</text>
+<text x="289" y="224" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#20252c">November 30 through December 6, 2026. Follow all search</text>
+<text x="289" y="254" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#20252c">pages, read relevant emails, and recommend which ones to</text>
+<text x="289" y="284" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#20252c">answer. Draft replies only.</text>
+<circle cx="64" cy="344" r="16" fill="#243f39"/>
+<text x="59" y="349" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#ffffff">W</text>
+<text x="88" y="351" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600" fill="#526274">WP Mail MCP • example assistant response</text>
+<rect x="48" y="376" width="904" height="42" rx="9" fill="#f5f8f6" stroke="#dbe7e1"/>
+<text x="66" y="401" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#356352">Tools: search_messages / smart_search_messages + read_messages</text>
+<text x="48" y="444" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#18222d">I found three relevant opportunities in this example search.</text>
+<rect x="48" y="483" width="904" height="150" rx="12" fill="#ffffff" stroke="#d9dfe6"/>
+<text x="66" y="510" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526274">HIGH PRIORITY</text>
+<text x="319" y="510" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">Senior SDET — Java, REST APIs, hybrid</text>
+<path d="M48 533H952" stroke="#e2e7ec"/>
+<text x="66" y="560" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526274">MEDIUM PRIORITY</text>
+<text x="319" y="560" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">QA Automation — Playwright, remote</text>
+<path d="M48 583H952" stroke="#e2e7ec"/>
+<text x="66" y="610" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526274">REVIEW FIRST</text>
+<text x="319" y="610" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">Test Lead — salary and location not stated</text>
+<text x="48" y="666" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#344054">Example search coverage: INBOX, 30 Nov–6 Dec; 12 candidates reviewed, 3</text>
+<text x="48" y="693" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#344054">relevant. All returned cursors followed; no scan errors in this example.</text>
+<text x="48" y="725" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#526274">Suggested next step: ask for the rate and remote-work policy. No reply was sent.</text>
+<rect x="48" y="770" width="904" height="48" rx="15" fill="#fafafa" stroke="#dce1e7"/>
+<text x="68" y="800" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#81909e">Ask a follow-up…</text>
+<text x="916" y="800" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#526274">↑</text>
+</svg>

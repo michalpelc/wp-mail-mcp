@@ -28,13 +28,13 @@
     },
     {
       "file": "README.md",
-      "size": 5865,
-      "sha256": "97663c121150849a2ec5daefc655f438a173095c39fe9c699687073c3e5a682c"
+      "size": 6276,
+      "sha256": "e703af7744b968c272ae2945e009470cb3497669dd6072332b838899d06f730f"
     },
     {
       "file": "README.pl.md",
-      "size": 4306,
-      "sha256": "fab02459b32346f42c3e180f45952bd258b8d7061f4d4eb17855ff02dc1fe7fe"
+      "size": 4685,
+      "sha256": "e65620347370c46da45d3306043ea8510ad9b5b3e309369fb31b28b1b2f1a3f6"
     },
     {
       "file": "SECURITY.md",
@@ -60,6 +60,11 @@
       "file": "docs/CHATGPT_COMPAT.md",
       "size": 2966,
       "sha256": "d382a8c1c4865f33f0c2309384139857ad062095a4221c18d0fb2bfec8a6b0d2"
+    },
+    {
+      "file": "docs/CHATGPT_EXAMPLES.md",
+      "size": 8075,
+      "sha256": "6ead0f9ec361b92098c792791f64e191f8edd2b22f2c6948d8aedef55a0fc1ba"
     },
     {
       "file": "docs/DEPENDENCY_INVENTORY.json",
@@ -113,8 +118,43 @@
     },
     {
       "file": "docs/USAGE.md",
-      "size": 3887,
-      "sha256": "c30392018000670dec61d7ee17dc323147fade3858fdfa128f823e5d51c512e7"
+      "size": 4121,
+      "sha256": "310db48150ce22854fb4ab3a10a6db361fdd6720ae9bcddfcd152402e62050f9"
+    },
+    {
+      "file": "docs/images/chatgpt/01-inbox.svg",
+      "size": 5464,
+      "sha256": "90fb7d6f60328020bd30e016c1400dbf1b1c18635b7a7fea0a8fdc168276d45a"
+    },
+    {
+      "file": "docs/images/chatgpt/02-job-search.svg",
+      "size": 5233,
+      "sha256": "4cdd6d969d752d34a80a48809c3eba0bae8bb2edadc56e8a770c156d1f0001e4"
+    },
+    {
+      "file": "docs/images/chatgpt/03-thread.svg",
+      "size": 5174,
+      "sha256": "c036989f0b47a28e84019faac5c229666ac8cdf9ef536e26043e11a8db1d1707"
+    },
+    {
+      "file": "docs/images/chatgpt/04-attachments.svg",
+      "size": 5628,
+      "sha256": "b764b73de8ff4e301d2dfb16fbed1166e607d28aeab4a7db2eae74508ae958d2"
+    },
+    {
+      "file": "docs/images/chatgpt/05-prepare-send.svg",
+      "size": 6263,
+      "sha256": "da74e3daa30b45a7a01348ef77cdcdc76eec9ed187abe0ae47ccf488fef3a731"
+    },
+    {
+      "file": "docs/images/chatgpt/06-delivery.svg",
+      "size": 5316,
+      "sha256": "27ede65a1be7ff25feacfb279aebc2c8eef59b10621f02a3f676b645cb729d47"
+    },
+    {
+      "file": "docs/images/chatgpt/07-diagnostics.svg",
+      "size": 5621,
+      "sha256": "cd7852014cf401afe4f01274fca899f543e1049ca437fc4078512fa9e49f37a3"
     },
     {
       "file": "requirements-test.txt",

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1075" viewBox="0 0 1000 1075" role="img" aria-labelledby="title description">
+<title id="title">Prepare an email with an uploaded file</title><desc id="description">Illustrative, synthetic ChatGPT conversation, not an actual ChatGPT screenshot. Prepare an email to my test address demo-recipient@example.com. Subject: Sample report. Attach the uploaded sample-report.pdf. Show the complete draft and file details. Do not send without my approval. Your draft is ready. Nothing has been sent. To: demo-recipient@example.com. CC / BCC: None. Subject: Sample report. Body: Hello, please find the sample report attached. Regards.. Attachment: sample-report.pdf • 24 KB (synthetic example)</desc>
+<rect x="1" y="1" width="998" height="1073" rx="14" fill="#fff" stroke="#dce1e7"/>
+<rect x="1" y="1" width="998" height="65" rx="14" fill="#f7f8fa" stroke="#dce1e7"/>
+<rect x="1" y="49" width="998" height="18" rx="0" fill="#f7f8fa" stroke="none"/>
+<circle cx="26" cy="32" r="5" fill="#d9dfe6"/>
+<circle cx="43" cy="32" r="5" fill="#d9dfe6"/>
+<circle cx="60" cy="32" r="5" fill="#d9dfe6"/>
+<text x="91" y="39" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#344054">ChatGPT conversation example</text>
+<text x="707" y="39" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#526274">ILLUSTRATIVE • SYNTHETIC</text>
+<text x="48" y="106" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#18222d">05 / Prepare an email with an uploaded file</text>
+<text x="692" y="148" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#667085">YOU</text>
+<rect x="267" y="161" width="685" height="150" rx="20" fill="#f0f1f3" stroke="none"/>
+<text x="289" y="194" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#20252c">Prepare an email to my test address</text>
+<text x="289" y="224" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#20252c">demo-recipient@example.com. Subject: Sample report.</text>
+<text x="289" y="254" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#20252c">Attach the uploaded sample-report.pdf. Show the complete</text>
+<text x="289" y="284" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#20252c">draft and file details. Do not send without my approval.</text>
+<circle cx="64" cy="344" r="16" fill="#243f39"/>
+<text x="59" y="349" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#ffffff">W</text>
+<text x="88" y="351" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600" fill="#526274">WP Mail MCP • example assistant response</text>
+<rect x="48" y="376" width="904" height="42" rx="9" fill="#f5f8f6" stroke="#dbe7e1"/>
+<text x="66" y="401" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#356352">Tools: prepare_send_with_files</text>
+<text x="48" y="444" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#18222d">Your draft is ready. Nothing has been sent.</text>
+<rect x="48" y="483" width="904" height="276" rx="12" fill="#ffffff" stroke="#d9dfe6"/>
+<text x="66" y="510" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526274">To</text>
+<text x="319" y="510" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">demo-recipient@example.com</text>
+<path d="M48 533H952" stroke="#e2e7ec"/>
+<text x="66" y="560" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526274">CC / BCC</text>
+<text x="319" y="560" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">None</text>
+<path d="M48 583H952" stroke="#e2e7ec"/>
+<text x="66" y="610" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526274">Subject</text>
+<text x="319" y="610" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">Sample report</text>
+<path d="M48 633H952" stroke="#e2e7ec"/>
+<text x="66" y="660" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526274">Body</text>
+<text x="319" y="660" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">Hello, please find the sample report attached.</text>
+<text x="319" y="686" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">Regards.</text>
+<path d="M48 709H952" stroke="#e2e7ec"/>
+<text x="66" y="736" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526274">Attachment</text>
+<text x="319" y="736" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">sample-report.pdf • 24 KB (synthetic example)</text>
+<text x="48" y="792" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#344054">Review every recipient, the full message and the attachment. Approval expires</text>
+<text x="48" y="819" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#344054">after 300 seconds.</text>
+<rect x="48" y="854" width="200" height="45" rx="11" fill="#253d36" stroke="none"/>
+<text x="69" y="883" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#fff">Send message</text>
+<text x="48" y="927" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#526274">Illustration only — no active link. In the actual chat, clicking the direct-send link</text>
+<text x="48" y="952" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#526274">can send immediately in an authenticated owner browser.</text>
+<rect x="48" y="997" width="904" height="48" rx="15" fill="#fafafa" stroke="#dce1e7"/>
+<text x="68" y="1027" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#81909e">Ask a follow-up…</text>
+<text x="916" y="1027" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#526274">↑</text>
+</svg>

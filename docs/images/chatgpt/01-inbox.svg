@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="888" viewBox="0 0 1000 888" role="img" aria-labelledby="title description">
+<title id="title">Read the latest emails</title><desc id="description">Illustrative, synthetic ChatGPT conversation, not an actual ChatGPT screenshot. Use WP Mail MCP. Show my five latest inbox messages with sender, subject and date. Do not mark anything as read. Here are your five latest inbox messages, newest first. 06 Dec • 14:20: Recruiting Team — Senior QA Engineer. 06 Dec • 12:45: Project Team — Sprint planning notes. 06 Dec • 10:10: Example Support — Ticket update. 05 Dec • 16:30: Travel Desk — Booking confirmation. 05 Dec • 09:05: Finance Team — Monthly statement</desc>
+<rect x="1" y="1" width="998" height="886" rx="14" fill="#fff" stroke="#dce1e7"/>
+<rect x="1" y="1" width="998" height="65" rx="14" fill="#f7f8fa" stroke="#dce1e7"/>
+<rect x="1" y="49" width="998" height="18" rx="0" fill="#f7f8fa" stroke="none"/>
+<circle cx="26" cy="32" r="5" fill="#d9dfe6"/>
+<circle cx="43" cy="32" r="5" fill="#d9dfe6"/>
+<circle cx="60" cy="32" r="5" fill="#d9dfe6"/>
+<text x="91" y="39" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#344054">ChatGPT conversation example</text>
+<text x="707" y="39" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#526274">ILLUSTRATIVE • SYNTHETIC</text>
+<text x="48" y="106" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#18222d">01 / Read the latest emails</text>
+<text x="692" y="148" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#667085">YOU</text>
+<rect x="267" y="161" width="685" height="90" rx="20" fill="#f0f1f3" stroke="none"/>
+<text x="289" y="194" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#20252c">Use WP Mail MCP. Show my five latest inbox messages with</text>
+<text x="289" y="224" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#20252c">sender, subject and date. Do not mark anything as read.</text>
+<circle cx="64" cy="284" r="16" fill="#243f39"/>
+<text x="59" y="289" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#ffffff">W</text>
+<text x="88" y="291" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600" fill="#526274">WP Mail MCP • example assistant response</text>
+<rect x="48" y="316" width="904" height="42" rx="9" fill="#f5f8f6" stroke="#dbe7e1"/>
+<text x="66" y="341" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#356352">Tools: list_recent_messages</text>
+<text x="48" y="384" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#18222d">Here are your five latest inbox messages, newest first.</text>
+<rect x="48" y="423" width="904" height="250" rx="12" fill="#ffffff" stroke="#d9dfe6"/>
+<text x="66" y="450" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526274">06 Dec • 14:20</text>
+<text x="319" y="450" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">Recruiting Team — Senior QA Engineer</text>
+<path d="M48 473H952" stroke="#e2e7ec"/>
+<text x="66" y="500" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526274">06 Dec • 12:45</text>
+<text x="319" y="500" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">Project Team — Sprint planning notes</text>
+<path d="M48 523H952" stroke="#e2e7ec"/>
+<text x="66" y="550" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526274">06 Dec • 10:10</text>
+<text x="319" y="550" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">Example Support — Ticket update</text>
+<path d="M48 573H952" stroke="#e2e7ec"/>
+<text x="66" y="600" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526274">05 Dec • 16:30</text>
+<text x="319" y="600" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">Travel Desk — Booking confirmation</text>
+<path d="M48 623H952" stroke="#e2e7ec"/>
+<text x="66" y="650" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526274">05 Dec • 09:05</text>
+<text x="319" y="650" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">Finance Team — Monthly statement</text>
+<text x="48" y="706" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#344054">Five headers returned. Messages have not been marked as read; older messages</text>
+<text x="48" y="733" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#344054">were not scanned.</text>
+<text x="48" y="765" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#526274">Use the returned folder and message reference for a follow-up read.</text>
+<rect x="48" y="810" width="904" height="48" rx="15" fill="#fafafa" stroke="#dce1e7"/>
+<text x="68" y="840" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#81909e">Ask a follow-up…</text>
+<text x="916" y="840" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#526274">↑</text>
+</svg>

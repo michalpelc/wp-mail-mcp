@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="893" viewBox="0 0 1000 893" role="img" aria-labelledby="title description">
+<title id="title">Check the result after owner approval</title><desc id="description">Illustrative, synthetic ChatGPT conversation, not an actual ChatGPT screenshot. I approved the draft in my browser. Check the existing delivery status and verify its Sent copy. Do not send it again. The existing approval was redeemed. Here is the delivery result. SMTP: accepted_by_smtp. Refused recipients: 0. Sent copy: saved_to_sent • one matching copy. Recipient mailbox: Not independently verified</desc>
+<rect x="1" y="1" width="998" height="891" rx="14" fill="#fff" stroke="#dce1e7"/>
+<rect x="1" y="1" width="998" height="65" rx="14" fill="#f7f8fa" stroke="#dce1e7"/>
+<rect x="1" y="49" width="998" height="18" rx="0" fill="#f7f8fa" stroke="none"/>
+<circle cx="26" cy="32" r="5" fill="#d9dfe6"/>
+<circle cx="43" cy="32" r="5" fill="#d9dfe6"/>
+<circle cx="60" cy="32" r="5" fill="#d9dfe6"/>
+<text x="91" y="39" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#344054">ChatGPT conversation example</text>
+<text x="707" y="39" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#526274">ILLUSTRATIVE • SYNTHETIC</text>
+<text x="48" y="106" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#18222d">06 / Check the result after owner approval</text>
+<text x="692" y="148" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#667085">YOU</text>
+<rect x="267" y="161" width="685" height="120" rx="20" fill="#f0f1f3" stroke="none"/>
+<text x="289" y="194" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#20252c">I approved the draft in my browser. Check the existing</text>
+<text x="289" y="224" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#20252c">delivery status and verify its Sent copy. Do not send it</text>
+<text x="289" y="254" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#20252c">again.</text>
+<circle cx="64" cy="314" r="16" fill="#243f39"/>
+<text x="59" y="319" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#ffffff">W</text>
+<text x="88" y="321" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600" fill="#526274">WP Mail MCP • example assistant response</text>
+<rect x="48" y="346" width="904" height="42" rx="9" fill="#f5f8f6" stroke="#dbe7e1"/>
+<text x="66" y="371" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#356352">Tools: file_send_status / send_message (status only) + search_messages</text>
+<text x="48" y="414" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#18222d">The existing approval was redeemed. Here is the delivery result.</text>
+<rect x="48" y="453" width="904" height="200" rx="12" fill="#ffffff" stroke="#d9dfe6"/>
+<text x="66" y="480" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526274">SMTP</text>
+<text x="319" y="480" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">accepted_by_smtp</text>
+<path d="M48 503H952" stroke="#e2e7ec"/>
+<text x="66" y="530" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526274">Refused recipients</text>
+<text x="319" y="530" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">0</text>
+<path d="M48 553H952" stroke="#e2e7ec"/>
+<text x="66" y="580" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526274">Sent copy</text>
+<text x="319" y="580" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">saved_to_sent • one matching copy</text>
+<path d="M48 603H952" stroke="#e2e7ec"/>
+<text x="66" y="630" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526274">Recipient mailbox</text>
+<text x="319" y="630" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#18222d">Not independently verified</text>
+<text x="48" y="686" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#344054">SMTP acceptance is not proof of receipt. This status check does not send or</text>
+<text x="48" y="713" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#344054">retry anything.</text>
+<text x="48" y="745" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#526274">The actual owner browser may open a separate tab and may not close automatically. Check</text>
+<text x="48" y="770" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#526274">explicit status before doing anything else.</text>
+<rect x="48" y="815" width="904" height="48" rx="15" fill="#fafafa" stroke="#dce1e7"/>
+<text x="68" y="845" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#81909e">Ask a follow-up…</text>
+<text x="916" y="845" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#526274">↑</text>
+</svg>
