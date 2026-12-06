@@ -1,0 +1,29 @@
+# Manual GitHub publication checklist
+
+**Private review candidate, not yet authorized for public release.** Runtime `.3` is unchanged and functionally accepted within the tested scope. A public prerelease of the exact candidate (not v1.0.0) is recommended for owner review. The selected MIT license and author notice are retained. The source archive is not a publication authorization.
+
+## Required before publication
+
+- Resolve or explicitly agree release scope for every open gate in [TEST_REPORT.md](../TEST_REPORT.md), including the unexplained earlier RC7-002 approval failures and transient read errors. All three live delivery modes, owner-device download, and 493/493 pinned-runtime tests passed in the documented scope. The 34-pin OSV scan completed without matches on 2026-12-05. For a prerelease, document and explicitly accept the absence of independent-user installation and independent pentest and the remaining reliability risks; refresh advisory results if stale and complete final source/licensing review. For stable release, close or explicitly disposition all remaining gates.
+- Verify no private environment files, deployment identities, mail/attachments, secret material or signed URLs are included. Review Git history separately; a source scan does not inspect history. Only use synthetic fixtures. Verify the archive and record its digest; manifest is not a signature.
+- Obtain explicit owner permission for repository creation, author identity and public release. Stable v1.0.0 requires a coordinated runtime/version/test/documentation change and fresh acceptance. Do not tag this candidate v1.0.0. A public prerelease also requires explicit approval.
+- Retain `.env.example`, MIT notice, third-party notices, tests, current documentation, and source. No CI/CD workflow, Git integrations or automated deployment. No credentials in Git configuration/remote URLs.
+
+## When approved (commands illustrative only)
+
+Create a new private repository in the intended GitHub account. Extract the verified source archive to a clean directory, review the complete staged diff, license, author identity and secrets scan before any commit.
+
+```sh
+git init -b main
+git add --all
+git status --short
+git diff --cached --stat
+# Inspect the full staged diff locally; do not publish secrets.
+# Configure and verify your own author identity.
+git commit -m "Initial reviewed WP Mail MCP release"
+# Substitute the actual approved repository URL:
+git remote add origin <approved-repository-url>
+git push -u origin main
+```
+
+Only after separate public-release approval, change visibility and create the matching tag/release with the reviewed source and checksum. Do not configure deployments. Check that the published README describes platform eligibility, browser approval and residual risks accurately. Do not claim security certification or universal Plus support.

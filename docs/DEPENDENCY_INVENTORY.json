@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-04",
+  "scope": "two isolated Vercel Preview checks with identical pinned runtime requirements; license inventory matched 36/37 production source files, with app.py replaced by an isolated fixture; no production secrets",
+  "osv": {
+    "queried": 36,
+    "matches": 0,
+    "status": "complete"
+  },
+  "packages": [
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "reported_license": "MIT",
+      "role": "runtime"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "reported_license": "MIT",
+      "role": "runtime"
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "reported_license": "MIT",
+      "role": "runtime"
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "reported_license": "MIT",
+      "role": "runtime"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "reported_license": "MPL-2.0",
+      "role": "runtime"
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "reported_license": "MIT-0",
+      "role": "runtime"
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.2",
+      "reported_license": "Apache-2.0 OR BSD-3-Clause",
+      "role": "runtime"
+    },
+    {
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "reported_license": "PSFL",
+      "role": "runtime"
+    },
+    {
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "reported_license": "MIT",
+      "role": "runtime"
+    },
+    {
+      "name": "fastapi",
+      "version": "0.165.0",
+      "reported_license": "MIT",
+      "role": "runtime"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "reported_license": "MIT",
+      "role": "runtime"
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "reported_license": "BSD-3-Clause",
+      "role": "runtime"
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1",
+      "reported_license": "BSD-3-Clause",
+      "role": "runtime"
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "reported_license": "BSD-3-Clause",
+      "role": "runtime"
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "reported_license": "MIT",
+      "role": "runtime"
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "reported_license": "MIT",
+      "role": "runtime"
+    },
+    {
+      "name": "lxml",
+      "version": "6.2.1",
+      "reported_license": "BSD-3-Clause",
+      "role": "runtime"
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "reported_license": "MIT",
+      "role": "runtime"
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.3",
+      "reported_license": "Apache-2.0",
+      "role": "runtime"
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "reported_license": "MIT-CMU",
+      "role": "runtime"
+    },
+    {
+      "name": "pip",
+      "version": "26.3",
+      "reported_license": "MIT",
+      "role": "platform-provided"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "reported_license": "BSD-3-Clause",
+      "role": "runtime"
+    },
+    {
+      "name": "pycryptodomex",
+      "version": "3.24.2",
+      "reported_license": "BSD, Public Domain",
+      "role": "runtime"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "reported_license": "MIT",
+      "role": "runtime"
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "reported_license": "MIT",
+      "role": "runtime"
+    },
+    {
+      "name": "pypdf",
+      "version": "7.1.1",
+      "reported_license": "BSD-3-Clause",
+      "role": "runtime"
+    },
+    {
+      "name": "python-docx",
+      "version": "1.2.0",
+      "reported_license": "MIT",
+      "role": "runtime"
+    },
+    {
+      "name": "python-pptx",
+      "version": "1.0.2",
+      "reported_license": "MIT",
+      "role": "runtime"
+    },
+    {
+      "name": "pyzipper",
+      "version": "0.4.0",
+      "reported_license": "MIT",
+      "role": "runtime"
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "reported_license": "MIT",
+      "role": "runtime"
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "reported_license": "MIT",
+      "role": "runtime"
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "reported_license": "BSD-3-Clause",
+      "role": "runtime"
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "reported_license": "PSF-2.0",
+      "role": "runtime"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "reported_license": "MIT",
+      "role": "runtime"
+    },
+    {
+      "name": "vercel-runtime",
+      "version": "0.26.0",
+      "reported_license": "Apache-2.0",
+      "role": "platform-provided"
+    },
+    {
+      "name": "xlsxwriter",
+      "version": "3.3.5",
+      "reported_license": "BSD-2-Clause",
+      "role": "runtime"
+    }
+  ],
+  "limitations": "Package metadata is not an authoritative legal opinion or a complete license text inventory. Dependency versions are pinned but not hash-locked. OSV snapshot is not a guarantee of absence of vulnerabilities."
+}

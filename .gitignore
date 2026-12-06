@@ -1,0 +1,26 @@
+.env
+.env.*
+!.env.example
+.vercel/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+*.zip
+
+# Local generated files and sensitive exports
+*.eml
+*.mbox
+*.har
+*.sqlite*
+*.env
+*.zip.sha256
