@@ -2,7 +2,7 @@
 
 [Polska wersja](INSTALL.pl.md) · [Platform eligibility](PLATFORM.md) · [Current test evidence](../TEST_REPORT.md)
 
-**Public prerelease, not stable v1.0.0.** Before creating any external resources, verify the client exposes the supported custom MCP setup on your existing account. See PLATFORM.md; stop if unavailable. Vercel Hobby is for personal/non-commercial use, and Upstash Free quotas apply.
+**Version 1.0.0.** Before creating any external resources, verify the client exposes the supported custom MCP setup on your existing account. See PLATFORM.md; stop if unavailable. Vercel Hobby is for personal/non-commercial use, and Upstash Free quotas apply.
 
 ## 1. Prerequisites
 
@@ -71,7 +71,7 @@ curl -fsS "$BASE/.well-known/oauth-protected-resource/mcp-mail"
 curl -i "$BASE/mcp-mail"
 ```
 
-Expected for this candidate: version `0.9.0-rc.5.2.4` and mode `read-only` initially, metadata pointing exclusively to your configured origin, and HTTP 401 on unauthenticated MCP. A protected Vercel preview may respond with Vercel authentication first; do not disable its protection merely to test.
+Expected for this version: version `1.0.0` and mode `read-only` initially, metadata pointing exclusively to your configured origin, and HTTP 401 on unauthenticated MCP. A protected Vercel preview may respond with Vercel authentication first; do not disable its protection merely to test.
 
 ## 5. Connect ChatGPT / a compatible MCP client
 
@@ -106,7 +106,7 @@ WP_PUBLIC_BASE_URL=https://mail-bridge.example.invalid python -m uvicorn app:app
 From a trusted copy of `scripts/verify_release.py`, run:
 
 ```bash
-python scripts/verify_release.py path/to/release.zip --expected-version 0.9.0-rc.5.2.4
+python scripts/verify_release.py path/to/release.zip --expected-version 1.0.0
 ```
 
 This uses only Python standard-library modules, checks every declared member without extraction, rejects ambiguous paths and extra members, and verifies SHA-256. It does not deploy, contact an API, or verify a cryptographic publisher signature. Only manually deploy `src/` after verifying the selected project, stable public base URL and current rollback target. Existing production secrets remain in production. No new service or CI/CD is required.

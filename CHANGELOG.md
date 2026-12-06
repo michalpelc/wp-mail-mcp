@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 — stable release
+
+- Promote the accepted .4 implementation without changing mail transport, authorization or retry behavior.
+- Update runtime version and release-stage metadata, installation instructions and acceptance evidence.
+- Retain the 19-tool contract and all owner approval boundaries. The maintainer accepts the documented residual risks; independent penetration testing and independent user installation are not claimed.
+
 ## 0.9.0-rc.5.2.4 — read reliability and redacted diagnostics
 
 - Add a 30-second execution/response budget for allowlisted reads; a second attempt must finish within the original 12-second retry budget. No new automatic retries after the deadline. The authenticated request parsing and other non-allowlisted tools retain their existing behavior.

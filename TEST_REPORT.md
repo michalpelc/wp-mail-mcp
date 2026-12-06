@@ -90,3 +90,13 @@ Runtime `0.9.0-rc.5.2.4` includes the shared read deadline and fixed-category re
 - Fresh exact-pin OSV scan at 2026-12-06T14:15:17.850353+00:00: 34/34 queried, no matching advisory IDs. This is not a security certification.
 - New tests include deadline, retry, worker propagation, IMAP socket guard, redacted diagnostic logging and existing approval integrity checks. No change to owner approval TTL, signature checks, SMTP retry policy or the MCP catalog is intended.
 - Production smoke tests for `.4` and any actual owner-approved delivery require separate verification after deployment. Earlier HTTP 502 and approval failures have no established root cause. Independent third-party installation and pentest remain unverified. Stable v1.0.0 remains HOLD until remaining risks are accepted and a stable version is validated and published.
+
+## Stable release scope and owner acceptance — 2026-12-06
+
+- Owner supplied exact .4 pinned regression: 547 passed in 9.81 s, no failures or skips, Python 3.12.16 and all 34 pins; OSV returned no matches. The public Git tree matched that tested tree.
+- .4 was deployed from GitHub main and verified with 19/19 MCP tools, 14/14 diagnostic groups, SMTP authentication and NOOP, and read access.
+- A real, explicitly owner-approved synthetic plain message on .4 was accepted by SMTP with zero refused recipients. Sent persistence was confirmed by a separate read returning exactly one matching message. Recipient mailbox receipt was not independently checked. No automatic retry.
+- The owner explicitly accepted the absence of an independent pentest and independent user installation and the unknown root causes of earlier intermittent 502/approval errors. No native in-chat approval is required; the test plugin was disconnected. These are scope decisions, not evidence that the risks vanished.
+- Version 1.0.0 changes release metadata and documentation, not the transport or security mechanisms. Fresh pinned regression and final production checks are required before publication.
+
+- Fresh stable-source pinned regression: 547/547 PASS, no errors or skips, Python 3.12.16, 34/34 runtime pins. OSV at 2026-12-06T15:49:04.865976+00:00: 34/34 queried, no matches. Final deployment and release publication remain separate verification steps.

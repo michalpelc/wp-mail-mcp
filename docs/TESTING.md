@@ -45,3 +45,7 @@ Exit 0 means the OSV queries for exact declared runtime pins completed without m
 ## Reliability candidate `.4`
 
 The additional local audit and deadline tests bring the expected full pinned suite to 547 cases. Require zero failures, errors and skips. The read deadline is not a hard kill of synchronous work; see [RELIABILITY.md](RELIABILITY.md).
+
+## Stable 1.0.0
+
+The pinned suite remains 547 cases; run it against the versioned source and verify the manifest and advisory results. The owner-approved .4 plain-message test was accepted by SMTP and one matching Sent copy was independently observed; recipient mailbox receipt was not independently confirmed. Attachment delivery evidence is historical. Do not interpret diagnostics as an SMTP submission.

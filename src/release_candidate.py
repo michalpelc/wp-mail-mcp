@@ -1,4 +1,4 @@
-"""WP Mail 0.9.0-rc.5.2.4: portable release candidate.
+"""WP Mail 1.0.0: stable release.
 
 Keep all established OAuth, owner approval, SMTP, IMAP and attachment
 boundaries. Retry only explicitly allowlisted, idempotent read operations on
@@ -22,7 +22,7 @@ import owner_send_once as once
 import owner_session as sessions
 import chat_file_send as legacy
 
-VERSION="0.9.0-rc.5.2.4"
+VERSION="1.0.0"
 READ_ONLY=frozenset({"read_message","read_messages","attachment_info","list_folders","list_recent_messages","mail_status","search_messages","smart_search_messages","read_thread"})
 TRANSIENT=frozenset({500,502,503,504})
 MAX_ATTEMPTS=2
@@ -165,7 +165,7 @@ async def read_only_connection_result():
     passed=all(outcomes.values())
     return {"status":"VERCEL_MCP_MAIL_OK" if passed else "VERCEL_MCP_MAIL_DIAGNOSTIC_FAILED",
             "scope":auth.SCOPE,"sites_dependency":False,"send_enabled":False,
-            "version":VERSION,"release_stage":"candidate_pending_live_acceptance",
+            "version":VERSION,"release_stage":"stable",
             "diagnostic_mode":"read_only","full_delivery_diagnostics":"not_run_smtp_disabled",
             "diagnostic_summary":{"status":"pass" if passed else "fail","scope":"read_only","groups":outcomes,
                                   "failed_groups":[name for name,ok in outcomes.items() if not ok],
@@ -273,7 +273,7 @@ def register(app,authorize):
                         env["result"]["isError"]=True
                         data["status"]="VERCEL_MCP_MAIL_DIAGNOSTIC_FAILED"
                 data["version"]=VERSION
-                data["release_stage"]="candidate_pending_live_acceptance"
+                data["release_stage"]="stable"
                 content["text"]=json.dumps(data,ensure_ascii=False,separators=(",",":"))
                 return JSONResponse(env,headers={k:v for k,v in response.headers.items() if k.lower() not in ("content-length","content-type")})
         return response

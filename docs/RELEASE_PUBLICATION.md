@@ -1,6 +1,6 @@
 # Manual GitHub publication checklist
 
-**Public prerelease `v0.9.0-rc.5.2.3` was published on 2026-12-06.** The exact accepted runtime is deployed on the maintainer's existing production project. Stable v1.0.0 remains gated. The selected MIT license and author notice are retained. This checklist describes future releases; a source archive is not permission to publish.
+**Public prerelease `v0.9.0-rc.5.2.3` was published on 2026-12-06.** The subsequent .4 runtime was accepted on the maintainer's production project. Version 1.0.0 changes release metadata, tests and documentation; publish only after fresh validation and production verification. The selected MIT license and author notice are retained. This checklist describes future releases; a source archive is not permission to publish.
 
 ## Required before publication
 
@@ -31,3 +31,7 @@ Only after separate public-release approval, change visibility and create the ma
 ## Subsequent `.4` candidate
 
 The original `.3` tag remains immutable. The `.4` candidate on main must pass the pinned regression and a fresh advisory check before an authorized production push. A successful code push does not publish a stable release or establish independent acceptance.
+
+## Stable 1.0.0
+
+Retain the immutable .3 tag. Publish v1.0.0 as a non-prerelease only from the verified stable commit, with source archive and SHA-256 if available. A successful Git push does not itself publish a GitHub Release. The owner accepted the remaining risks on 2026-12-06. Do not claim independent testing or guaranteed Plus availability.

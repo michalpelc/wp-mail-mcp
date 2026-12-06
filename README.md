@@ -2,7 +2,7 @@
 
 Private, single-owner bridge between WP Poczta and a compatible MCP client, using Python/FastAPI, Vercel and Upstash Redis. MIT-licensed project source. No ChatGPT Sites, CI/CD or extra paid service is required by the code.
 
-**Current runtime candidate `0.9.0-rc.5.2.4` — reliability improvements on main.** The previous `0.9.0-rc.5.2.3` was published on 2026-12-06 and deployed to the maintainer's production instance from GitHub. Neither is stable v1.0.0. See [reliability notes](docs/RELIABILITY.md). Optional sending requires explicit browser-owner approval; native in-chat approval is outside the project scope.
+**WP Mail MCP 1.0.0 — stable release source.** Based on the accepted .4 runtime; GitHub release publication and deployment verification are separate steps. Optional sending requires explicit browser-owner approval; native in-chat approval is outside scope. See [reliability notes](docs/RELIABILITY.md).
 
 [Polski](README.pl.md) · [Install](docs/INSTALL.md) · [Install in Polish](docs/INSTALL.pl.md) · [Architecture](docs/ARCHITECTURE.md) · [Security](SECURITY.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Current acceptance](TEST_REPORT.md)
 
@@ -27,7 +27,7 @@ Vercel Hobby is restricted to personal/non-commercial use. Upstash Free has quot
 2. Follow [manual installation](docs/INSTALL.md) with your own private environment settings and generated secrets. Deploy only `src/` manually.
 3. Connect the supported MCP client to `https://your-mail-project.vercel.app/mcp-mail` using OAuth. Sign in only on your own backend. The owner panel is `/panel`.
 4. Check read-only diagnostics and a synthetic mailbox fixture. Optional owner-approved sending requires explicit acceptance, a valid owner session and a five-minute approval link. Never automate the approval click.
-5. Follow [testing](docs/TESTING.md) and [upgrade/rollback](docs/UPGRADE.md). Do not use a review candidate for sensitive or business-critical mail without independent acceptance.
+5. Follow [testing](docs/TESTING.md) and [upgrade/rollback](docs/UPGRADE.md). Do not use this software for sensitive or business-critical mail without independent acceptance.
 
 ## Verify and test locally
 
@@ -48,4 +48,4 @@ Use a trusted copy of `scripts/verify_release.py` to check a downloaded ZIP agai
 
 ## Release and contributions
 
-[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Manual publication checklist](docs/RELEASE_PUBLICATION.md). All three attachment delivery modes have live acceptance evidence (WP-only on `.2`; mixed and host-only on `.3`), and the owner-device download digest matched. The unchanged `.3` passed 493/493 tests on Python 3.12.16 with all 34 exact runtime pins and no skips. The 34-pin OSV scan returned no matches on 2026-12-05. Earlier approval failures and transient HTTP 502 reads recovered but their causes remain unconfirmed. Independent third-party installation and pentest are not established. The public prerelease has been published; stable v1.0.0 remains gated. The maintainer uses the existing production project linked to GitHub (`main`, root `src`), with no separate mandatory Cleanroom stage or custom CI/CD workflow. Review changes and preserve rollback capability before deployment.
+[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Manual publication checklist](docs/RELEASE_PUBLICATION.md). All three attachment delivery modes have live acceptance evidence (WP-only on `.2`; mixed and host-only on `.3`), and the owner-device download digest matched. The unchanged `.3` passed 493/493 tests on Python 3.12.16 with all 34 exact runtime pins and no skips. The 34-pin OSV scan returned no matches on 2026-12-05. Earlier approval failures and transient HTTP 502 reads recovered but their causes remain unconfirmed. Independent third-party installation and pentest are not established. The .3 prerelease is historical. The .4 candidate passed 547/547 pinned tests and an owner-approved production SMTP/Sent acceptance test on 2026-12-06. The maintainer accepted the documented residual risks; independent third-party installation, independent pentest and root-cause attribution remain unverified. See the latest evidence in TEST_REPORT.md. The maintainer uses the existing production project linked to GitHub (`main`, root `src`), with no separate mandatory Cleanroom stage or custom CI/CD workflow. Review changes and preserve rollback capability before deployment.

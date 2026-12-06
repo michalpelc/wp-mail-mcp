@@ -18,3 +18,7 @@ After an actual credential compromise, rotate affected credentials through the a
 ## Reliability candidate `.4`
 
 Review [the changed read deadline policy](RELIABILITY.md) before upgrading. Keep the existing deployment and stable origin available for rollback. Confirm the new version and the existing 19-tool contract, diagnostics and ordinary read operations after deployment. No credentials or send flags should change. No mandatory Cleanroom stage is introduced.
+
+## Stable 1.0.0
+
+The stable version retains the .4 read deadlines, owner approval, and 19-tool contract. Verify the exact version, deployment alias and diagnostics, and keep .4 as the rollback target. Do not change secrets or enable sending as part of the upgrade.

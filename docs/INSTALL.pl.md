@@ -2,7 +2,7 @@
 
 [English](INSTALL.md) · [Wymagania platformy](PLATFORM.md) · [Testy](TESTING.md)
 
-Dotyczy kandydata `0.9.0-rc.5.2.4`, nie stabilnej wersji. Nie podłączaj na początku ważnej skrzynki. Przed utworzeniem usług sprawdź, czy na obecnym koncie ChatGPT jest dostępna oficjalna opcja dodania własnego serwera MCP. Jeśli nie, przerwij; nie zmieniaj abonamentu ani nie korzystaj z Sites. Vercel Hobby tylko do dozwolonego użytku osobistego, Upstash Free w granicach limitów.
+Dotyczy wersji `1.0.0`. Nie podłączaj na początku ważnej skrzynki. Przed utworzeniem usług sprawdź, czy na obecnym koncie ChatGPT jest dostępna oficjalna opcja dodania własnego serwera MCP. Jeśli nie, przerwij; nie zmieniaj abonamentu ani nie korzystaj z Sites. Vercel Hobby tylko do dozwolonego użytku osobistego, Upstash Free w granicach limitów.
 
 ## 1. Przygotowanie lokalne
 
@@ -80,7 +80,7 @@ curl -fsS "$BASE/.well-known/oauth-protected-resource/mcp-mail"
 curl -i "$BASE/mcp-mail"
 ```
 
-Oczekuj wersji `.3`, trybu read-only, metadanych z własnym originem i odmowy nieuwierzytelnionego MCP (401). Chroniony Preview może zwrócić najpierw autoryzację Vercela; nie wyłączaj jej dla wygody. Otwórz własny `/panel`, zaloguj się owner key i bridge tokenem tylko na tej domenie. Sprawdź IMAP i Redis. Nie wysyłaj kluczy do ChatGPT.
+Oczekuj wersji `1.0.0`, trybu read-only, metadanych z własnym originem i odmowy nieuwierzytelnionego MCP (401). Chroniony Preview może zwrócić najpierw autoryzację Vercela; nie wyłączaj jej dla wygody. Otwórz własny `/panel`, zaloguj się owner key i bridge tokenem tylko na tej domenie. Sprawdź IMAP i Redis. Nie wysyłaj kluczy do ChatGPT.
 
 ## 6. ChatGPT
 

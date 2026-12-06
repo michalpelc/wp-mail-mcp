@@ -1,5 +1,5 @@
 {
-  "version": "0.9.0-rc.5.2.4",
+  "version": "1.0.0",
   "files": [
     {
       "file": ".env.example",
@@ -13,8 +13,8 @@
     },
     {
       "file": "CHANGELOG.md",
-      "size": 9698,
-      "sha256": "78756b2040d94f3f2646395879ccac77fcb30d64816e477cda0e7f9fbd5c786f"
+      "size": 10141,
+      "sha256": "c4a9c69df32654d1eb8bf0bfc78342b4861015e30de9989c4947e647d8454bf9"
     },
     {
       "file": "CONTRIBUTING.md",
@@ -28,13 +28,13 @@
     },
     {
       "file": "README.md",
-      "size": 5198,
-      "sha256": "47e4c08ce6a6a4e4a37168e74826b8ddd7d80f6c76f3ebefe76a5d8cc7ce0a36"
+      "size": 5387,
+      "sha256": "e5fb3a6705800f426c911b7cc6d440fe27d8128167b76713103602ad98c9b755"
     },
     {
       "file": "README.pl.md",
-      "size": 3765,
-      "sha256": "5d861ee779d60a19429d44fd8b2ef92823608d6e2230a46e446198988a42bddc"
+      "size": 3923,
+      "sha256": "ed71287937b016d7d5e450f262f0a9a091c0281c0cd3b2f863ea58c4024cda49"
     },
     {
       "file": "SECURITY.md",
@@ -43,8 +43,8 @@
     },
     {
       "file": "TEST_REPORT.md",
-      "size": 14941,
-      "sha256": "b23e0b2ec8dc926e595f58304c5140e3ec5b80c53336711d6cea2b4cbd7840f8"
+      "size": 16381,
+      "sha256": "72d03a1a7b2d38b93c6b247096ef336425c8b8176fd32a23d1c7ee61abc97c18"
     },
     {
       "file": "THIRD_PARTY_NOTICES.md",
@@ -68,13 +68,13 @@
     },
     {
       "file": "docs/INSTALL.md",
-      "size": 13169,
-      "sha256": "4fae0d4121733f21024c8871b8adba65c3f2f96b8896375adadc7935d8645dc8"
+      "size": 13126,
+      "sha256": "8b5bd4588c930099e57f995263ce54d07db74763181361068c8efdcd6eafce06"
     },
     {
       "file": "docs/INSTALL.pl.md",
-      "size": 7276,
-      "sha256": "bc2d05b75343249f1a574fcde89105050a9b51a7b6927c9a9968619a40fbdfc2"
+      "size": 7245,
+      "sha256": "2b9f7c7ffe1a375050c82a07d32b3b5e539504c17701082bd918ab932dacad9f"
     },
     {
       "file": "docs/PLATFORM.md",
@@ -83,18 +83,18 @@
     },
     {
       "file": "docs/RELEASE_PUBLICATION.md",
-      "size": 3389,
-      "sha256": "30db52632cbf820d3825d416207e09af04d54b5a4c475cbe9dff55d18c14b571"
+      "size": 3831,
+      "sha256": "31daa7aa808e4ad009cfa383d40401f49b76c19f921383f41a40793750f525c5"
     },
     {
       "file": "docs/RELIABILITY.md",
-      "size": 2963,
-      "sha256": "2c7ce4407ed16cdb68e4a5cbf4e57416b30970aa30a4a3481ad7dc26b8a66c93"
+      "size": 2984,
+      "sha256": "1ec27c11079bf138f70e40cdf279a210e0c515da44cbd14c9339f63ba5bed8a3"
     },
     {
       "file": "docs/TESTING.md",
-      "size": 4966,
-      "sha256": "406421d20f113e6e632771ff457ab0c7f432ff7f3c8a5dd2dcb70135937f903c"
+      "size": 5374,
+      "sha256": "f172961f4054c08b8da45bca8152226cd47990ff99462414c232fc143411394d"
     },
     {
       "file": "docs/TOOLS.json",
@@ -108,8 +108,8 @@
     },
     {
       "file": "docs/UPGRADE.md",
-      "size": 2960,
-      "sha256": "505a88f01af1c5ea73df5d71c061c5de840bef1f6ab57df26d701011e779d859"
+      "size": 3226,
+      "sha256": "e626186612f77d151ec54d1f283f5b90f6c8dc2f3219faed12c74b34758c720d"
     },
     {
       "file": "docs/USAGE.md",
@@ -293,8 +293,8 @@
     },
     {
       "file": "src/release_candidate.py",
-      "size": 16814,
-      "sha256": "c5e7844e246cbf7e148fbf5d5388b64534020428a7c18222d02092e290d03fee"
+      "size": 16730,
+      "sha256": "576939bb089a8b55e3f4432fa058220ce9fdd0e625a3d773c5ea5cb997976529"
     },
     {
       "file": "src/release_controls.py",
@@ -408,8 +408,8 @@
     },
     {
       "file": "tests/test_rc5_portability.py",
-      "size": 3964,
-      "sha256": "bc99db8c1f61d4af872ebfe90addbc969c34c7edb58f9a29d887e58f3bc11dd3"
+      "size": 3955,
+      "sha256": "f3ed9fe6db4c85897ab65092f3a18983a1e53dca03d87fe84e64e31ec65fcd5c"
     },
     {
       "file": "tests/test_rc5_release_archive.py",

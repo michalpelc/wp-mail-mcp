@@ -1,6 +1,6 @@
 # Read reliability and diagnostics
 
-Runtime candidate `0.9.0-rc.5.2.4` changes read execution budgets and redacted diagnostic logging. The previously accepted `.3` prerelease and historical evidence are retained. The change does not add a new MCP tool, hosting provider, mailbox privilege or approval mechanism.
+Runtime `1.0.0` (policy introduced in `0.9.0-rc.5.2.4`) changes read execution budgets and redacted diagnostic logging. The previously accepted `.3` prerelease and historical evidence are retained. The change does not add a new MCP tool, hosting provider, mailbox privilege or approval mechanism.
 
 ## Deadline policy
 
