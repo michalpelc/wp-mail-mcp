@@ -34,7 +34,8 @@ PROOF = "send_review_v1"
 
 
 def enabled():
-    return os.getenv("WP_OWNER_APPROVED_SEND_ENABLED") == "true" and len(os.getenv("WP_SEND_SIGNING_KEY", "")) >= 32
+    import send_policy
+    return send_policy.enabled()
 
 
 def canonical(value):

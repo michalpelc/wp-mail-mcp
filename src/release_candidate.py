@@ -250,6 +250,12 @@ def register(app,authorize):
             if not retry:raise
             return mail.rpc(query["id"],mail.text_result({"status":"unavailable","http_status":504,"message":exc.detail},True))
         p=query.get("params",{}) if isinstance(query,dict) else {}
+        if isinstance(query,dict) and query.get("method")=="tools/call" and isinstance(p,dict) and p.get("name") in ("prepare_send","prepare_send_with_files") and response.status_code==200:
+            import attachment_review
+            env,content,data=response_data(response)
+            if isinstance(data,dict) and data.get("status")=="awaiting_owner_approval":
+                content["text"]=json.dumps(attachment_review.adapt(data),ensure_ascii=False,separators=(",",":"))
+                return JSONResponse(env,headers={k:v for k,v in response.headers.items() if k.lower() not in ("content-length","content-type")})
         if isinstance(query,dict) and query.get("method")=="initialize" and response.status_code==200:
             try:
                 env=json.loads(response.body)
@@ -282,3 +288,6 @@ def register(app,authorize):
             return await mcp_inner(request)
 
     app.add_api_route("/mcp-mail",mcp,methods=["POST","GET","DELETE"],include_in_schema=False)
+    import attachment_review
+    app.add_api_route(attachment_review.PATH,attachment_review.landing,methods=["GET"],include_in_schema=False)
+    app.add_api_route(attachment_review.PATH,attachment_review.show,methods=["POST"],include_in_schema=False)

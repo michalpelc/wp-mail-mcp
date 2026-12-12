@@ -151,7 +151,8 @@ DELIVERY_RESULT_HANDLER
 
 
 async def landing(request: Request) -> Response:
-    if not sending.enabled():
+    import send_policy
+    if not send_policy.one_click():
         return page_with_script(reason="Owner-approved SMTP is disabled.")
     if not user_navigation(request):
         return page_with_script(reason="Automatic delivery was blocked because the browser did not report an explicit click. No message was sent.")
@@ -174,8 +175,9 @@ def result(state: str, message: str, status: int = 200) -> JSONResponse:
 async def redeem(request: Request, deliver: Callable = sending.send_once) -> JSONResponse:
     """Only this POST can deliver; the default transport is never used by tests."""
     try:
-        if not sending.enabled():
-            raise HTTPException(403, "Owner-approved SMTP is disabled")
+        import send_policy
+        if not send_policy.one_click():
+            raise HTTPException(403, "Single-click SMTP is disabled")
         data = await sending.fields(request)
         if set(data) != {"sealed", "proof"}:
             raise HTTPException(400, "Invalid send request")

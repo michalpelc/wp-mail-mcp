@@ -394,7 +394,8 @@ DELIVERY_RESULT_HANDLER
     return ui.page("WP Mail — attachment delivery","<p id='status' role='status'>"+html.escape(reason)+"</p><p><a href='/panel'>Owner dashboard</a></p><noscript>JavaScript required. No message sent.</noscript>"+script,csp=csp)
 
 async def landing(request:Request):
-    if not sending.enabled(): return page(reason="Owner-approved SMTP is disabled.")
+    import send_policy
+    if not send_policy.one_click(): return page(reason="Owner-approved SMTP is disabled.")
     if not once.user_navigation(request): return page(reason="No explicit browser click detected. No message sent.")
     try:
         sid=once.session_id(request)
@@ -418,7 +419,12 @@ async def redeem(request:Request,delivery=send_once):
         except (ValueError,UnicodeError): raise HTTPException(400,"Invalid approval request") from None
         sid=once.session_id(request)
         record=unseal(data["sealed"]);pending(record)
-        once.consume_proof(data["proof"],sid)
+        import send_policy
+        if send_policy.manual_review():
+            import attachment_review
+            attachment_review.consume(data["proof"], sid, record)
+        else:
+            once.consume_proof(data["proof"],sid)
         if not auth.rate("chat-file-confirm",10,300): raise HTTPException(429,"Too many send requests")
         state=await run_in_threadpool(delivery,record)
         if state=="accepted_by_smtp": return once.result(state,"Message with verified attachments accepted by WP SMTP. You can close this tab.")
