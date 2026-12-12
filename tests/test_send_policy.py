@@ -174,3 +174,45 @@ def test_manual_review_rejects_before_issuing_proof(world, monkeypatch, failure)
             assert r.status_code==(400 if failure=="wrong_content_type" else 403)
             assert 'name="proof"' not in r.text and not smtp and not copies
     asyncio.run(run())
+
+
+@pytest.mark.parametrize("scenario", ["accept", "cancel", "uncertain", "wrong_origin", "no_session"])
+def test_plain_manual_review_actual_route(world, monkeypatch, scenario):
+    from functools import partial
+    from unittest.mock import Mock
+    import owner_send as sending
+    monkeypatch.setenv("WP_SEND_MODE","REVIEW_AND_SEND")
+    attempts=[]
+    def transport(record):
+        attempts.append(record["draft"])
+        if scenario=="uncertain":
+            raise TimeoutError("synthetic SMTP outcome uncertain")
+        return 0
+    monkeypatch.setattr(sending,"send_once",partial(sending.send_once,transport=transport))
+    monkeypatch.setattr(sending.smtplib,"SMTP_SSL",Mock(side_effect=AssertionError("unexpected provider")))
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app.app),
+                base_url=auth.BASE,cookies={browser.COOKIE:COOKIE}) as c:
+            args={"to":["receiver@example.invalid"],"subject":"<fixture>","body":"<script>fixture</script>"}
+            draft=await rpc(c,"prepare_send",args)
+            assert "direct_send_url" not in draft
+            token=urlsplit(draft["approval_url"]).fragment
+            headers={"origin":auth.BASE,"sec-fetch-site":"same-origin"}
+            page=await c.post("/send-review",data={"sealed":token},headers=headers)
+            assert page.status_code==200 and "&lt;script&gt;fixture&lt;/script&gt;" in page.text
+            assert not attempts
+            if scenario=="cancel":
+                return
+            proof_value=re.search(r'name="proof" value="([A-Za-z0-9_-]{43})"',page.text).group(1)
+            if scenario=="wrong_origin":headers["origin"]="https://foreign.example.invalid"
+            if scenario=="no_session":c.cookies.clear()
+            result=await c.post("/send-confirm",data={"sealed":token,"proof":proof_value},headers=headers)
+            if scenario in ("wrong_origin","no_session"):
+                assert result.status_code==403 and not attempts
+                return
+            assert result.status_code==(200 if scenario=="accept" else 502)
+            assert len(attempts)==1 and attempts[0]["body"]==args["body"]
+            replay=await c.post("/send-confirm",data={"sealed":token,"proof":proof_value},headers=headers)
+            assert replay.status_code in (403,410)
+            assert len(attempts)==1
+    asyncio.run(run())
