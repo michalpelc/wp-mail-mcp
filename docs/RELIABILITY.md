@@ -17,3 +17,8 @@ The `wp_mail.reliability` logger emits fixed component, reason and operation cat
 These diagnostics assist investigation of future failures. They do not prove the cause of previous HTTP 502 or signature/expiry incidents. The approval TTL and all cryptographic/owner checks remain unchanged. Do not retry an uncertain delivery; check the status and the mailbox first.
 
 The stable pinned regression passed 547/547 cases and production diagnostics passed 14/14 groups. This does not establish a hard real-time limit or identify the root causes of historical incidents. See [acceptance report](../TEST_REPORT.md) for the distinction between local, historical live, and current production evidence.
+
+
+## Candidate request correlation (not yet released)
+
+The security candidate generates an opaque random request identifier inside the application middleware. Nested internal ASGI calls and worker contexts share the identifier. Existing redacted event categories include it, and responses that pass through this middleware carry the `X-WP-Request-ID` header. Caller-provided identifiers are ignored. IDs are diagnostic only, never authentication or mailbox identifiers; they contain no mail data or secrets. No retry or timeout policy changes. Platform-generated errors before application execution may have no application identifier; this instrumentation does not by itself establish the cause of earlier 502 incidents.

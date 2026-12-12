@@ -8,10 +8,35 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 import logging
 import time
+from uuid import uuid4
 from fastapi import HTTPException
 
 _BUDGET = ContextVar('wp_read_budget', default=None)
+_CORRELATION = ContextVar('wp_request_correlation', default=None)
 _LOG = logging.getLogger('wp_mail.reliability')
+
+
+@contextmanager
+def correlation_scope():
+    """Generate an opaque server-side ID; nested ASGI dispatch reuses it.
+
+    No caller-controlled headers, credentials, or message identifiers are read.
+    The ID is diagnostic only and never grants authorization.
+    """
+    existing = _CORRELATION.get()
+    if existing is not None:
+        yield existing
+        return
+    value = uuid4().hex
+    token = _CORRELATION.set(value)
+    try:
+        yield value
+    finally:
+        _CORRELATION.reset(token)
+
+
+def correlation_id():
+    return _CORRELATION.get()
 
 
 class DeadlineExceeded(HTTPException):
@@ -67,11 +92,12 @@ _OPERATIONS = frozenset({'read_message', 'read_messages', 'attachment_info',
 def event(component, reason, operation, *, status=None, attempts=None, elapsed=None):
     if component not in _COMPONENTS or reason not in _REASONS or operation not in _OPERATIONS:
         return
-    _LOG.warning('wp_mail_event component=%s reason=%s operation=%s status=%s attempts=%s elapsed_ms=%s',
+    _LOG.warning('wp_mail_event component=%s reason=%s operation=%s status=%s attempts=%s elapsed_ms=%s request_id=%s',
                  component, reason, operation,
                  status if type(status) is int and 100 <= status <= 599 else '-',
                  attempts if type(attempts) is int and 0 <= attempts <= 3 else '-',
-                 max(0, min(3600000, int(elapsed * 1000))) if isinstance(elapsed, (int, float)) else '-')
+                 max(0, min(3600000, int(elapsed * 1000))) if isinstance(elapsed, (int, float)) else '-',
+                 correlation_id() or '-')
 
 
 def bound_imap(conn, maximum):
