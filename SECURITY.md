@@ -1,5 +1,9 @@
 # Security and privacy
 
+## Reporting a vulnerability
+
+Use [GitHub private vulnerability reporting](https://github.com/michalpelc/wp-mail-mcp/security/advisories/new), enabled by the maintainer on 2026-12-12. Provide the affected version, a synthetic reproduction, impact and suggested remediation. Never include real mailbox content, credentials, signed capabilities or private deployment information. Do not post vulnerability details in public issues. This is a maintainer reporting channel, not a bug bounty or a guaranteed response SLA.
+
 ## Intended deployment
 
 One owner and one WP mailbox per deployment, with isolated Redis and distinct secrets. Do not expose or share credentials or download/approval capabilities. Keep Vercel deployment protection enabled as appropriate and restrict project/team access. Use HTTPS at a stable configured public origin. Do not enable the historical direct SMTP flag.
@@ -19,7 +23,7 @@ Keep owner key and bridge token in a password manager; only the hash of the raw 
 
 Access grants last one hour and refresh grants seven days. Dynamic client registration has a rolling 30-day TTL renewed only by a successful authorization-code exchange or refresh transaction. The transaction verifies the exact current registration before issuing credentials; expired or removed clients cannot be resurrected. Refresh grants remain valid for seven days, and existing access grants for one hour. Reconnect/re-register if needed. This is separate from the owner browser cookie.
 
-Use synthetic messages and controlled recipient addresses for acceptance tests. Report vulnerabilities privately to the repository owner when a publication channel is established, without including real secrets, mailbox content or signed file links. Do not run destructive tests against real mailboxes or third-party systems.
+Use synthetic messages and controlled recipient addresses for acceptance tests. Report vulnerabilities through the private reporting channel above, without including real secrets, mailbox content or signed file links. Do not run destructive tests against real mailboxes or third-party systems.
 
 ## Known validation limits and stable release
 
@@ -28,7 +32,7 @@ See [TEST_REPORT.md](TEST_REPORT.md) for scoped results and accepted residual ri
 - `mail.read` covers reads and preparation, not SMTP submission; separate browser owner action is mandatory. The historical direct REST send path is permanently denied in `.3`, even with an erroneous flag. External legacy routes were already blocked; the additional check uses the ASGI path.
 - Downloads require active owner session by default and a short-lived single-use capability. Keep `WP_DOWNLOAD_REQUIRE_OWNER_SESSION=true` and `WP_CHAT_FILE_STRICT_HOSTS=true`. Only reviewed exact legitimate file-delivery hosts are allowed; never add wildcard storage accounts. This is not cryptographic proof of file origin.
 - Owner approvals expire after 300 seconds. Never share, reconstruct, edit or replay a signed URL. Check exact draft and all recipients/attachments before owner approval. Do not automatically retry SMTP on uncertain outcomes. Oversized approval forms are rejected before SMTP by `.3`.
-- No separate user data should be included in source archives, public issues or logs. Review platform retention and terms separately. Report vulnerabilities through a private channel to the maintainer; no public contact endpoint has been established yet.
+- No separate user data should be included in source archives, public issues or logs. Review platform retention and terms separately. Use the private reporting channel above for vulnerability disclosure.
 
 The authenticated direct-send link itself is the approval action and may immediately submit mail; never open it merely for preview.
 
@@ -38,4 +42,4 @@ Exact Python 3.12.16 regression passed 493/493 with all 34 runtime pins and no s
 
 ## Stable-release maintenance
 
-The [published v1.0.0](https://github.com/michalpelc/wp-mail-mcp/releases/tag/v1.0.0) preserves browser-owner approval and the read reliability policy described in [docs/RELIABILITY.md](docs/RELIABILITY.md). Never open a direct-send URL merely to inspect it. The maintainer's default branch blocks deletion and force pushes; direct reviewed pushes can deploy production. Review dependency alerts, verify exact pins and scan again for each release. Report suspected vulnerabilities through a private channel; use GitHub's private vulnerability reporting if available, otherwise request a private contact without posting exploit details or mailbox data publicly. Do not interpret the accepted residual risks as proof of absence of vulnerabilities.
+The [published v1.0.0](https://github.com/michalpelc/wp-mail-mcp/releases/tag/v1.0.0) preserves browser-owner approval and the read reliability policy described in [docs/RELIABILITY.md](docs/RELIABILITY.md). Never open a direct-send URL merely to inspect it. The maintainer's default branch blocks deletion and force pushes and requires the regression and advisories GitHub Actions checks (strict up-to-date branch policy). Changes to the production branch can trigger a Vercel deployment. Review dependency alerts, verify exact pins and scan again for each release. Report suspected vulnerabilities via the private reporting channel above. Review default CodeQL findings before merge; the existence of an enabled scanner does not establish that there are no findings. Do not interpret the accepted residual risks as proof of absence of vulnerabilities.
