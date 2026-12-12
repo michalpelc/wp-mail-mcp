@@ -7,6 +7,7 @@ the already-installed search_messages contract for date-bounded queries.
 from __future__ import annotations
 import json
 import re
+import mcp_route
 from fastapi import HTTPException, Request
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
@@ -146,9 +147,7 @@ def register(app,authorize):
         r["release080_tests"]=extra
         return r
     large.selftest=diagnostics
-    routes=[r for r in app.router.routes if getattr(r,"path",None)=="/mcp-mail"]
-    if len(routes)!=1:raise RuntimeError("Unexpected MCP route")
-    endpoint=routes[0].endpoint;app.router.routes.remove(routes[0])
+    endpoint = mcp_route.detach(app)
     async def mcp(request:Request):
         if request.method!="POST":return await endpoint(request)
         if not auth.check_token(request):return auth.auth_error()
@@ -162,12 +161,7 @@ def register(app,authorize):
                     return mail.rpc(query["id"],mail.text_result(r))
                 except HTTPException as e:return mail.rpc(query["id"],mail.text_result({"status":"rejected","http_status":e.status_code,"message":str(e.detail)},True))
                 except Exception:return mail.rpc(query["id"],mail.text_result({"status":"partial","message":"Header scan failed; no results can be assumed complete","search_complete":False},True))
-        received=False
-        async def receive():
-            nonlocal received
-            if not received:received=True;return {"type":"http.request","body":raw,"more_body":False}
-            return {"type":"http.disconnect"}
-        response=await endpoint(Request(request.scope,receive))
+        response=await endpoint(mcp_route.replay(request.scope, raw))
         if not isinstance(query,dict) or query.get("method")!="tools/list" or response.status_code!=200:return response
         try:
             env=json.loads(response.body)
@@ -176,4 +170,4 @@ def register(app,authorize):
                     tool["description"]+=" For date-bounded from/to/subject queries, scans decoded headers. Continue next_before_uid even for empty pages, pass expected_uidvalidity, and report errors. total_matches may be null until fully scanned."
             return JSONResponse(env)
         except (ValueError,KeyError,TypeError,AttributeError):return response
-    app.add_api_route("/mcp-mail",mcp,methods=["POST","GET","DELETE"],include_in_schema=False)
+    mcp_route.attach(app, mcp)
