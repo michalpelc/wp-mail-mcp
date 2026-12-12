@@ -32,7 +32,7 @@ jobs:
           mkdir -p reports
           python scripts/check_runtime.py | tee reports/runtime.json
       - name: Synthetic regression
-        run: python -m coverage run --source=src -m pytest -q --junitxml=reports/pytest.xml
+        run: python -m coverage run --source=src -m pytest -q tests --junitxml=reports/pytest.xml
       - name: Enforce minimum baseline and zero skips
         if: always()
         run: |

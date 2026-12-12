@@ -21,11 +21,11 @@ from test_rc7_approval_e2e import world, COOKIE, prepare
 @pytest.mark.parametrize("scenario", ["click", "iframe", "tampered"])
 def test_real_browser_approval_boundary(world, scenario):
     _, smtp, copies, _ = world
-    engine = os.environ.get("WP_BROWSER_ENGINE", "chromium")
+    engine = os.environ.get("BROWSER_ENGINE", "chromium")
 
     async def run():
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app.app),
-                base_url=auth.BASE, cookies={browser.COOKIE: COOKIE}) as client:
+                base_url=auth.BASE) as client:
             draft = await prepare(client, "mixed")
             url = draft["direct_send_url"]
             if scenario == "tampered":
@@ -67,7 +67,7 @@ def test_real_browser_approval_boundary(world, scenario):
                     for _ in range(100):
                         if any(method == "POST" for method, _, _ in observed):
                             break
-                        if scenario == "iframe" or (scenario != "iframe" and
+                        if (scenario == "iframe" and any(m == "GET" for m, _, _ in observed)) or (scenario != "iframe" and
                                 "No message sent" in await page.locator("#status").inner_text()):
                             break
                         await asyncio.sleep(.05)
@@ -87,6 +87,7 @@ def test_real_browser_approval_boundary(world, scenario):
                         assert not smtp and not copies
                         if scenario == "iframe":
                             assert not posts
+                            assert any(m == "GET" for m, _, _ in observed)
                         elif posts:
                             assert posts[0][1] != 200
                     print(engine, scenario, [(m, s) for m, _, s in observed])

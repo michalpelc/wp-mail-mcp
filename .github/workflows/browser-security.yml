@@ -33,7 +33,7 @@ jobs:
       - run: python -m playwright install --with-deps ${{ matrix.engine }}
       - name: Synthetic browser boundary
         env:
-          WP_BROWSER_ENGINE: ${{ matrix.engine }}
+          BROWSER_ENGINE: ${{ matrix.engine }}
           PYTHONPATH: src:tests
         run: |
           mkdir -p reports
