@@ -1,0 +1,2 @@
+# Test only; not deployed with src/.
+playwright==1.66.0
