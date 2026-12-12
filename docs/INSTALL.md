@@ -40,6 +40,7 @@ Configure the variables in Vercel Project Settings → Environment Variables, pr
 | `WP_SEND_SIGNING_KEY` | Independent random key, at least 32 characters; signs cursors and protects delivery artifacts, even when sending is disabled. |
 | `WP_SEND_ENABLED` | Must remain `false`. Legacy direct send is not supported. |
 | `WP_OWNER_APPROVED_SEND_ENABLED` | Initially `false`; optionally set `true` only after read-only tests and owner acceptance. |
+| `WP_SEND_MODE` (candidate v1.1.0, not published) | Optional explicit policy: `READ_ONLY`, `REVIEW_AND_SEND`, or `ONE_CLICK_SEND`. Both enabled modes require the original flag and signing key. Invalid configuration disables send; existing opt-in deployments retain one-click if unset. |
 | `WP_MAX_ATTACHMENT_BYTES` | Optional configured maximum attachment size, 1–100,000,000 bytes. |
 | `WP_OUTGOING_MAX_WIRE_BYTES` | Optional outgoing MIME size limit (not raw file size). The provider may impose a lower effective limit. |
 | `WP_CHAT_FILE_AZURE_HOSTS` | Optional explicit additional trusted Azure Blob Storage delivery hosts; do not add wildcards or unrelated storage. No Azure resource or subscription is required. |

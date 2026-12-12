@@ -126,3 +126,46 @@ def test_invalid_configuration_reported(monkeypatch, configured, enabled, key, v
     else:
         monkeypatch.setenv("WP_SEND_MODE", configured)
     assert policy.configuration_valid() is valid
+
+
+@pytest.mark.parametrize("mode", ["READ_ONLY", "REVIEW_AND_SEND"])
+def test_mode_catalog_does_not_change_contracts(world, monkeypatch, mode):
+    import json
+    from pathlib import Path
+    monkeypatch.setenv("WP_SEND_MODE", mode)
+    expected = json.loads((Path(__file__).resolve().parents[1] / "docs" / "TOOLS.json").read_text())
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app.app),base_url=auth.BASE) as c:
+            r = await c.post("/mcp-mail",headers={"authorization":"Bearer synthetic-fixture"},
+                json={"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}})
+            actual = r.json()["result"]["tools"]
+            assert len(actual) == len(expected) == 19
+            def contract(items):
+                return {t["name"]:(t["inputSchema"], t.get("annotations")) for t in items}
+            assert contract(actual) == contract(expected)
+            for t in actual:
+                if t["name"] in ("prepare_send","prepare_send_with_files"):
+                    assert ("approval_url" if mode == "REVIEW_AND_SEND" else "Sending is disabled") in t["description"]
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize("failure", ["no_session", "foreign_origin", "missing_metadata", "tampered", "wrong_content_type"])
+def test_manual_review_rejects_before_issuing_proof(world, monkeypatch, failure):
+    records, smtp, copies, _ = world
+    monkeypatch.setenv("WP_SEND_MODE", "REVIEW_AND_SEND")
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app.app),
+                base_url=auth.BASE,cookies={browser.COOKIE:COOKIE}) as c:
+            draft=await rpc(c,"prepare_send_with_files",{"to":["receiver@example.invalid"],
+                "subject":"Fixture","body":"Synthetic","attachments":[WP],"files":[CHAT]})
+            token=urlsplit(draft["approval_url"]).fragment
+            headers={"origin":auth.BASE,"sec-fetch-site":"same-origin"}
+            if failure=="no_session":c.cookies.clear()
+            if failure=="foreign_origin":headers["origin"]="https://foreign.example.invalid"
+            if failure=="missing_metadata":headers.pop("sec-fetch-site")
+            if failure=="tampered":token=token[:-1]+("0" if token[-1]!="0" else "1")
+            if failure=="wrong_content_type":headers["content-type"]="text/plain"
+            r=await c.post(review.PATH,data={"sealed":token},headers=headers)
+            assert r.status_code==(400 if failure=="wrong_content_type" else 403)
+            assert 'name="proof"' not in r.text and not smtp and not copies
+    asyncio.run(run())

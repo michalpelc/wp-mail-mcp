@@ -35,3 +35,11 @@ Read delivery state using the appropriate status tool (`send_message` for the pl
 For a read deadline error (`isError`, `status: unavailable`, `http_status: 504`), request a smaller page or retry the same cursor manually. Do not claim completeness or automatically retry SMTP. See [read reliability](RELIABILITY.md).
 
 See the exact 19-tool backend schema in [TOOLS.json](TOOLS.json). Client exposure varies; no delete/mark-read/direct SMTP tool is provided. Passwords and private links are sensitive; do not share them in issues or logs. For actual errors see [troubleshooting](TROUBLESHOOTING.md).
+
+## Candidate v1.1.0 send policy (not published)
+
+- READ_ONLY: no preparation or SMTP submission; keep read-only access. Existing approvals cannot submit while this mode is active.
+- REVIEW_AND_SEND: open the returned approval_url in an authenticated owner browser, inspect the exact recipients, body and attachment names, sizes and hashes, then select Send message. Opening or closing the review page alone does not submit. Do not copy direct-send URLs from an older draft; direct submission is disabled in this mode. The server verifies attachment bytes again before SMTP. 
+- ONE_CLICK_SEND: preserve the existing one-click owner approval semantics, including strict Fetch Metadata. Browser clients missing the required activation metadata fail closed; manual review is an explicit deployment policy, not an automatic downgrade.
+
+These policies do not change the 19 input schemas or create a direct SMTP MCP tool. Manual-mode connection_test reports scoped configuration/session/OAuth diagnostics and explicitly does not claim full one-click delivery diagnostics. No automatic retry of uncertain delivery in any mode.

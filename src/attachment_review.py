@@ -82,6 +82,9 @@ async def show(request: Request):
         def field(label, value):
             return "<p><strong>" + label + "</strong><br><span style='white-space:pre-wrap;overflow-wrap:anywhere'>" + html.escape(str(value)) + "</span></p>"
         body = "<p>Review every field. Selecting Send message submits this exact email. No message has been sent.</p>"
+        from app import credentials
+        sender, _ = credentials()
+        body += field("From", sender)
         for key in ("to", "cc", "bcc", "subject", "body"):
             value = draft.get(key, "")
             body += field(key.capitalize(), ", ".join(value) if isinstance(value, list) else value)
