@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  security-events: read
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -28,31 +29,35 @@ jobs:
           import json
           from collections import Counter
           from pathlib import Path
-          reports = list(Path("codeql-results").glob("*.sarif"))
-          if not reports:
-              raise SystemExit("Missing SARIF output")
+          report = Path("codeql-results/python.sarif")
+          if not report.is_file():
+              raise SystemExit("Missing Python SARIF output")
+          runs = json.loads(report.read_text())["runs"]
+          if not runs:
+              raise SystemExit("Missing CodeQL run")
           count = Counter()
           target = []
-          python_runs = 0
-          for report in reports:
-              for run in json.loads(report.read_text())["runs"]:
-                  if not any(r.get("id","").startswith("py/") for r in run["tool"]["driver"].get("rules",[])):
-                      continue
-                  python_runs += 1
-                  for result in run.get("results",[]):
-                      rule = result.get("ruleId","")
-                      if not rule.startswith("py/"):
-                          continue
-                      count[rule] += 1
-                      for loc in result.get("locations",[]):
-                          p = loc.get("physicalLocation",{})
-                          uri = p.get("artifactLocation",{}).get("uri","")
-                          if rule == "py/insecure-protocol" and uri.endswith("tests/test_rc3_network_oauth.py"):
-                              target.append(p.get("region",{}).get("startLine"))
-          if not python_runs:
-              raise SystemExit("No Python CodeQL run found")
-          print("Python SARIF runs:", python_runs)
-          print("Python results total:", sum(count.values()))
+          for run in runs:
+              tool = run["tool"]["driver"]
+              if "codeql" not in tool.get("name", "").lower():
+                  raise SystemExit("Unexpected SARIF producer")
+              if any(i.get("executionSuccessful") is False for i in run.get("invocations", [])):
+                  raise SystemExit("Unsuccessful SARIF invocation")
+              results = run.get("results")
+              if not isinstance(results, list):
+                  raise SystemExit("Missing SARIF results array")
+              for result in results:
+                  rule = result.get("ruleId", "")
+                  if not rule:
+                      raise SystemExit("Result missing rule ID")
+                  count[rule] += 1
+                  for loc in result.get("locations", []):
+                      p = loc.get("physicalLocation", {})
+                      uri = p.get("artifactLocation", {}).get("uri", "")
+                      if rule == "py/insecure-protocol" and uri.endswith("tests/test_rc3_network_oauth.py"):
+                          target.append(p.get("region", {}).get("startLine"))
+          print("Python SARIF runs:", len(runs))
+          print("Results by rule:", dict(sorted(count.items())))
           print("TLS fixture insecure-protocol result count:", len(target))
           if target:
               print("Fixture result lines:", target)
