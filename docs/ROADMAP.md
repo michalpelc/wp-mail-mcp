@@ -9,9 +9,11 @@ The published v1.0.0 remains the stable runtime. The following milestones are pr
 - [x] Record in-process statement coverage and current OSV outcome: see [baseline](CI_BASELINE.md).
 - [x] Pin Actions to commit SHAs; use read-only repository permissions and no production credentials.
 - [x] Avoid duplicate CodeQL configurations; preserve existing default setup.
-- [ ] Review default CodeQL results, secret scanning and push protection in Security settings; privately triage findings.
-- [ ] Enable private vulnerability reporting, document confirmed channel, correct oauth2 topic.
-- [ ] Verify branch protections require CI regression and advisory checks before merging; inspect preview isolation.
+- [x] Maintainer confirmed secret scanning, push protection and default CodeQL setup enabled (2026-12-12).
+- [ ] Review open CodeQL and secret scanning findings; privately triage findings.
+- [x] Private vulnerability reporting enabled by maintainer; documented channel and verified oauth2 topic.
+- [x] Verified active main ruleset 29380340 requires regression and advisories, strict up-to-date policy, no bypass actors; pre-existing deletion and force-push protection retained.
+- [x] Inspected Vercel environment target metadata without decrypting secrets: only public origin configuration also targeted Preview, no production credential targets identified there. No live preview acceptance claimed.
 - [ ] Verify final commit checks, diff, and manual review. Update manifest for a new release, not the existing archive.
 - [ ] Decide whether to publish a maintenance release or merge documentation/CI only (no runtime version change). Any new release requires explicit approval and coordinated version, manifest, archive and checksum.
 
