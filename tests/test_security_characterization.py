@@ -90,3 +90,31 @@ def test_non_read_operations_are_never_eligible_for_retry(name):
     query = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
              "params": {"name": name, "arguments": {}}}
     assert not rc.eligible(query)
+
+
+def test_uncertain_smtp_is_never_retried(world, monkeypatch):
+    from functools import partial
+    import large_attachment_send as large
+    import release_070 as delivery
+    _, smtp, copies, _ = world
+    attempts = []
+    def uncertain(sender, password, recipients, stream, size):
+        attempts.append(size)
+        raise TimeoutError("synthetic transport disconnected after submission")
+    monkeypatch.setattr(large, "redeem", partial(delivery.redeem, delivery=partial(
+        delivery.send_once, transport=uncertain,
+        credentials=lambda: ("sender@example.invalid", "fixture-only"))))
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app.app),
+                base_url=auth.BASE, cookies={browser.COOKIE: COOKIE}) as client:
+            draft = await prepare(client, "mixed")
+            token = urlsplit(draft["direct_send_url"]).fragment
+            r = await redeem(client, token, await proof(client))
+            assert r.status_code == 502
+            status = await rpc(client, "file_send_status", {"confirmation_token": draft["confirmation_token"]})
+            assert status["status"] == "delivery_uncertain"
+            assert status["message_sent"] is None
+            repeat = await redeem(client, token, await proof(client))
+            assert repeat.status_code in (403, 410)
+            assert len(attempts) == 1 and not smtp and not copies
+    asyncio.run(run())

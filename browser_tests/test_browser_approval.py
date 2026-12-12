@@ -54,6 +54,9 @@ def test_real_browser_approval_boundary(world, scenario):
                         response = await client.request(request.method, request.url,
                             headers=headers, content=request.post_data_buffer)
                         observed.append((request.method, headers, response.status_code))
+                        print("metadata", engine, scenario, request.method,
+                              {k: headers.get(k) for k in ("sec-fetch-user", "sec-fetch-site", "sec-fetch-mode", "sec-fetch-dest")},
+                              "cookie_present", bool(headers.get("cookie")), "status", response.status_code)
                         clean = {k: v for k, v in response.headers.items()
                                  if k.lower() not in ("content-length", "content-encoding", "transfer-encoding")}
                         await route.fulfill(status=response.status_code, headers=clean, body=response.content)
@@ -81,7 +84,7 @@ def test_real_browser_approval_boundary(world, scenario):
                             # Engines lacking the required browser metadata must fail closed.
                             assert not smtp and not copies
                             if engine == "chromium":
-                                pytest.fail("Chromium did not complete explicit owner click")
+                                pytest.fail("Chromium did not complete explicit owner click: " + await page.locator("#status").inner_text())
                             print("Browser safely refused approval; compatibility not established:", engine)
                     else:
                         assert not smtp and not copies
