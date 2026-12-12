@@ -107,3 +107,22 @@ def test_manual_review_plain_offer_and_direct_route_blocked(world, monkeypatch):
             assert r.status_code == 403
             assert not smtp and not copies
     asyncio.run(run())
+
+
+@pytest.mark.parametrize("configured,enabled,key,valid", [
+    (None, "false", False, True),
+    (None, "true", False, False),
+    ("READ_ONLY", "true", False, True),
+    ("REVIEW_AND_SEND", "true", True, True),
+    ("REVIEW_AND_SEND", "false", True, False),
+    ("ONE_CLICK_SEND", "true", False, False),
+    ("unknown", "true", True, False),
+])
+def test_invalid_configuration_reported(monkeypatch, configured, enabled, key, valid):
+    monkeypatch.setenv("WP_OWNER_APPROVED_SEND_ENABLED", enabled)
+    monkeypatch.setenv("WP_SEND_SIGNING_KEY", "fixture-only-" + "x"*40 if key else "short")
+    if configured is None:
+        monkeypatch.delenv("WP_SEND_MODE", raising=False)
+    else:
+        monkeypatch.setenv("WP_SEND_MODE", configured)
+    assert policy.configuration_valid() is valid

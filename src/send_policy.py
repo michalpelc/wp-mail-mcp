@@ -24,3 +24,16 @@ def one_click():
 
 def manual_review():
     return mode() == REVIEW_AND_SEND
+
+
+def configuration_valid():
+    """Differentiate intentional read-only from invalid send configuration."""
+    value = os.getenv("WP_SEND_MODE")
+    flag = os.getenv("WP_OWNER_APPROVED_SEND_ENABLED", "false")
+    if value == READ_ONLY:
+        return True
+    if value not in (None, REVIEW_AND_SEND, ONE_CLICK_SEND):
+        return False
+    if value is None and flag != "true":
+        return flag == "false"
+    return flag == "true" and len(os.getenv("WP_SEND_SIGNING_KEY", "")) >= 32

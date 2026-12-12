@@ -18,7 +18,8 @@ import app
 import mail_oauth_v05 as auth
 import mail_v052 as browser
 import large_attachment_send as large
-from test_rc7_approval_e2e import world, COOKIE, prepare
+from test_rc7_approval_e2e import world, COOKIE, prepare, rpc, WP, CHAT
+import attachment_review
 
 
 @pytest.fixture
@@ -32,10 +33,13 @@ def tls_files(tmp_path):
     return cert, key
 
 
-@pytest.mark.parametrize("scenario", ["click", "iframe", "tampered"])
+@pytest.mark.parametrize("scenario", ["click", "iframe", "tampered", "manual_confirm", "manual_cancel"])
 def test_real_browser_approval_boundary(world, scenario, tls_files, monkeypatch):
     _, smtp, copies, _ = world
     engine = os.environ.get("BROWSER_ENGINE", "chromium")
+    manual = scenario.startswith("manual_")
+    if manual:
+        monkeypatch.setenv("WP_SEND_MODE", "REVIEW_AND_SEND")
 
     async def run():
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
@@ -49,9 +53,12 @@ def test_real_browser_approval_boundary(world, scenario, tls_files, monkeypatch)
             monkeypatch.setattr(auth, "HOST", "127.0.0.1")
             async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app.app),
                     base_url=origin) as client:
-                draft = await prepare(client, "mixed")
-            url = draft["direct_send_url"]
-            assert url.startswith(origin + large.PATH + "#")
+                if manual:
+                    draft = await rpc(client, "prepare_send_with_files", {"to":["receiver@example.invalid"],"subject":"Manual browser fixture","body":"Synthetic only","attachments":[WP],"files":[CHAT]})
+                else:
+                    draft = await prepare(client, "mixed")
+            url = draft["approval_url" if manual else "direct_send_url"]
+            assert url.startswith(origin + (attachment_review.PATH if manual else large.PATH) + "#")
             if scenario == "tampered":
                 url = url[:-1] + ("0" if url[-1] != "0" else "1")
             link = html.escape(url, quote=True)
@@ -63,7 +70,7 @@ def test_real_browser_approval_boundary(world, scenario, tls_files, monkeypatch)
                             else '<a id="send" href="' + link + '">Send</a>')
                     await HTMLResponse(body, headers={"Cache-Control": "no-store"})(scope, receive, send)
                     return
-                if scope["type"] != "http" or scope["path"] != large.PATH:
+                if scope["type"] != "http" or scope["path"] not in (large.PATH, attachment_review.PATH):
                     await HTMLResponse("synthetic fixture only", status_code=404)(scope, receive, send)
                     return
                 headers = {k.decode("ascii"): v.decode("latin1") for k, v in scope["headers"]}
@@ -98,6 +105,21 @@ def test_real_browser_approval_boundary(world, scenario, tls_files, monkeypatch)
                             "url": origin, "secure": True, "httpOnly": True}])
                         page = await context.new_page()
                         await page.goto(origin + "/fixture")
+                        if manual:
+                            await page.locator("#send").click()
+                            await page.get_by_role("button", name="Send message").wait_for(timeout=10000)
+                            assert "Manual browser fixture" in await page.locator("body").inner_text()
+                            assert not smtp and not copies
+                            if scenario == "manual_confirm":
+                                await page.get_by_role("button", name="Send message").click()
+                                await page.wait_for_url("**/send-files-v2")
+                                assert "accepted_by_smtp" in await page.locator("body").inner_text()
+                                assert len(smtp) == len(copies) == 1
+                            else:
+                                await page.close()
+                                assert not smtp and not copies
+                            print(engine, scenario, "PASS")
+                            return
                         if scenario != "iframe":
                             await page.locator("#send").click()
                             await page.locator("#status").wait_for()
