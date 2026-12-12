@@ -40,6 +40,7 @@ def test_real_browser_approval_boundary(world, scenario, tls_files, monkeypatch)
     manual = scenario.startswith("manual_")
     if manual:
         monkeypatch.setenv("WP_SEND_MODE", "REVIEW_AND_SEND")
+        monkeypatch.setattr(app, "credentials", lambda: ("sender@example.invalid", "synthetic-only"))
 
     async def run():
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:

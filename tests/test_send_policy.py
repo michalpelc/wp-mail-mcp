@@ -17,6 +17,11 @@ import attachment_review as review
 from test_rc7_approval_e2e import world, COOKIE, prepare, proof, redeem, rpc, WP, CHAT
 
 
+@pytest.fixture(autouse=True)
+def synthetic_sender(monkeypatch):
+    monkeypatch.setattr(app, "credentials", lambda: ("sender@example.invalid", "synthetic-only"))
+
+
 @pytest.mark.parametrize("configured,enabled,key,expected", [
     (None, "true", True, "ONE_CLICK_SEND"),
     (None, "false", True, "READ_ONLY"),
