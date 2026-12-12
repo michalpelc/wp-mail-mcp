@@ -1,6 +1,8 @@
 # WP Mail MCP
 
-Private, single-owner bridge between WP Poczta and a compatible MCP client, using Python/FastAPI, Vercel and Upstash Redis. MIT-licensed project source. No ChatGPT Sites, CI/CD or extra paid service is required by the code.
+[![CI](https://github.com/michalpelc/wp-mail-mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/michalpelc/wp-mail-mcp/actions/workflows/ci.yml) [![CodeQL](https://github.com/michalpelc/wp-mail-mcp/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/michalpelc/wp-mail-mcp/actions/workflows/codeql.yml)
+
+Private, single-owner bridge between WP Poczta and a compatible MCP client, using Python/FastAPI, Vercel and Upstash Redis. MIT-licensed project source. No ChatGPT Sites, deployment workflow or extra paid service is required by the code. Public GitHub Actions provide synthetic validation only.
 
 **WP Mail MCP 1.0.0 — first stable release, published 2026-12-06.** The maintainer's production instance runs 1.0.0. Optional sending requires explicit browser-owner approval; native in-chat approval is outside scope. See [reliability notes](docs/RELIABILITY.md).
 
@@ -56,7 +58,7 @@ Use a trusted copy of `scripts/verify_release.py` to check a downloaded ZIP agai
 
 ## Release and contributions
 
-[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Release and maintenance checklist](docs/RELEASE_PUBLICATION.md).
+[Quality roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Release and maintenance checklist](docs/RELEASE_PUBLICATION.md).
 
 The published stable release passed **547/547 tests** on Python 3.12.16 with 34/34 runtime pins, zero errors or skips, and a 34-pin OSV scan with no matches on 2026-12-06. Its production checks passed the 19-tool contract and all 14 diagnostic groups, including SMTP authentication and NOOP. Actual plain-message SMTP/Sent acceptance was verified on the behaviorally equivalent .4 candidate; attachment delivery evidence is historical (WP-only on .2, mixed and host-only on .3). Recipient receipt was not independently checked for the final plain message. See [current evidence](TEST_REPORT.md#published-stable-release-and-production-acceptance--2026-12-06).
 
