@@ -99,3 +99,23 @@ def test_enabled_delivery_keeps_original_diagnostic_path(isolated,monkeypatch):
     from fastapi.responses import JSONResponse
     with patch.object(rc,'invoke_read',new_callable=AsyncMock,return_value=JSONResponse({'jsonrpc':'2.0','id':7,'result':{'isError':True,'content':[{'type':'text','text':'{"status":"fixture_original_path"}'}]}})) as invoke:
         r,d=result(request());assert r['isError'] is True and d['status']=='fixture_original_path';invoke.assert_awaited_once()
+
+
+def test_explicit_read_only_overrides_enabled_flag(isolated, monkeypatch):
+    monkeypatch.setenv("WP_OWNER_APPROVED_SEND_ENABLED", "true")
+    monkeypatch.setenv("WP_SEND_SIGNING_KEY", "R"*48)
+    monkeypatch.setenv("WP_SEND_MODE", "READ_ONLY")
+    r, data = result(request())
+    assert r["isError"] is False
+    assert data["diagnostic_mode"] == "read_only" and data["send_enabled"] is False
+
+
+def test_manual_mode_diagnostic_does_not_run_direct_send_checks(isolated, monkeypatch):
+    monkeypatch.setenv("WP_OWNER_APPROVED_SEND_ENABLED", "true")
+    monkeypatch.setenv("WP_SEND_SIGNING_KEY", "R"*48)
+    monkeypatch.setenv("WP_SEND_MODE", "REVIEW_AND_SEND")
+    r, data = result(request())
+    assert r["isError"] is False
+    assert data["diagnostic_mode"] == "manual_review" and data["send_enabled"] is True
+    assert data["full_delivery_diagnostics"] == "not_run_manual_mode"
+    isolated[-1].assert_not_called()

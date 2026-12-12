@@ -34,10 +34,12 @@ def authorize(authorization: str = Header(default='')):
 
 @app.middleware('http')
 async def no_cache(request, call_next):
-    response = await call_next(request)
-    response.headers['Cache-Control'] = 'no-store, private'
-    response.headers['X-Content-Type-Options'] = 'nosniff'
-    return response
+    with guard.correlation_scope() as request_id:
+        response = await call_next(request)
+        response.headers['Cache-Control'] = 'no-store, private'
+        response.headers['X-Content-Type-Options'] = 'nosniff'
+        response.headers['X-WP-Request-ID'] = request_id
+        return response
 
 
 @app.exception_handler(RequestValidationError)

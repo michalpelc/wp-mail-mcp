@@ -394,7 +394,8 @@ DELIVERY_RESULT_HANDLER
 
 
 async def landing(request: Request):
-    if not sending.enabled():
+    import send_policy
+    if not send_policy.one_click():
         return page(reason="Owner-approved SMTP is disabled.")
     if not once.user_navigation(request):
         return page(reason="No explicit browser click detected. No message was sent. Open a new approval link from ChatGPT in your regular browser.")
@@ -411,8 +412,9 @@ async def landing(request: Request):
 
 
 async def redeem(request: Request, delivery=send_once):
+    import send_policy
     try:
-        if not sending.enabled():
+        if not send_policy.one_click():
             raise HTTPException(403, "Owner-approved SMTP is disabled")
         data = await sending.fields(request)
         if set(data) != {"sealed", "proof"} or request.headers.get("sec-fetch-site") != "same-origin":

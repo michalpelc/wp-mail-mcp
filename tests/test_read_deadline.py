@@ -221,3 +221,68 @@ def test_redis_wrapped_timeout_is_redacted(monkeypatch,caplog):
     with pytest.raises(HTTPException) as exc:mcp_oauth.redis('GET','private fixture key')
     assert exc.value.status_code==503 and 'component=redis reason=transport_timeout' in caplog.text
     assert 'private fixture' not in caplog.text and 'synthetic-only' not in caplog.text
+
+
+def test_correlation_scope_reuses_nested_dispatch_and_resets():
+    import re
+    assert guard.correlation_id() is None
+    with guard.correlation_scope() as first:
+        assert re.fullmatch(r"[a-f0-9]{32}", first)
+        with guard.correlation_scope() as nested:
+            assert nested == first
+        assert guard.correlation_id() == first
+        context = copy_context()
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            assert pool.submit(context.run, guard.correlation_id).result() == first
+    assert guard.correlation_id() is None
+    with guard.correlation_scope() as second:
+        assert first != second
+
+
+def test_correlation_resets_after_exception():
+    with pytest.raises(RuntimeError):
+        with guard.correlation_scope():
+            raise RuntimeError("synthetic")
+    assert guard.correlation_id() is None
+
+
+def test_http_correlation_ids_are_generated_not_client_supplied():
+    import re
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app.app),
+                base_url=auth.BASE) as client:
+            results = await asyncio.gather(*[
+                client.get("/", headers={"X-WP-Request-ID": "caller-controlled-value"})
+                for _ in range(8)])
+        ids = [r.headers["X-WP-Request-ID"] for r in results]
+        assert all(r.status_code == 200 for r in results)
+        assert len(set(ids)) == 8
+        assert all(re.fullmatch(r"[a-f0-9]{32}", i) for i in ids)
+        assert guard.correlation_id() is None
+    asyncio.run(run())
+
+
+def test_retry_events_share_generated_correlation(caplog):
+    with guard.correlation_scope() as identifier:
+        guard.event("read", "retry", "read_message", status=502, attempts=1)
+        guard.event("redis", "transport_timeout", "storage")
+    assert caplog.text.count("request_id=" + identifier) == 2
+
+
+def test_mcp_deadline_response_and_log_share_correlation(monkeypatch, caplog):
+    monkeypatch.setattr(auth, "check_token", lambda req: {"scope": auth.SCOPE})
+    async def fail(*args, **kwargs):
+        guard.event("read", "deadline", "read_message", status=504)
+        raise guard.DeadlineExceeded()
+    monkeypatch.setattr(rc, "invoke_read", fail)
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app.app),
+                base_url=auth.BASE) as client:
+            return await client.post("/mcp-mail", json={"jsonrpc": "2.0", "id": 42,
+                "method": "tools/call", "params": {"name": "read_message", "arguments": {}}},
+                headers={"X-WP-Request-ID": "untrusted"})
+    r = asyncio.run(run())
+    assert r.status_code == 200
+    assert r.json()["result"]["isError"] is True
+    assert "request_id=" + r.headers["X-WP-Request-ID"] in caplog.text
+    assert "request_id=untrusted" not in caplog.text
