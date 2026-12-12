@@ -21,7 +21,7 @@ def landing():
     if not policy.manual_review():
         return ui.page("WP Mail — review unavailable", "<p>Manual attachment review is disabled.</p>", status=403)
     nonce = auth.token()
-    script = """<script nonce="NONCE">
+    script = r"""<script nonce="NONCE">
 (() => {
   if (window.top !== window.self || document.visibilityState !== 'visible') return;
   const token = location.hash.slice(1);
@@ -86,7 +86,7 @@ async def show(request: Request):
             value = draft.get(key, "")
             body += field(key.capitalize(), ", ".join(value) if isinstance(value, list) else value)
         for index, file in enumerate(record["files"], 1):
-            body += field("Attachment " + str(index), str(file["file_name"]) + "\n" + str(file["size_bytes"]) + " bytes\nSHA-256: " + file["sha256"])
+            body += field("Attachment " + str(index), str(file["file_name"]) + "\n" + str(file["mime_type"]) + "\n" + str(file["size_bytes"]) + " bytes\nSHA-256: " + file["sha256"])
         body += '<form method="post" action="/send-files-v2">' + ui.hidden_field("sealed", sealed) + ui.hidden_field("proof", proof) + '<button type="submit">Send message</button></form><p>Close this page to cancel.</p>'
         return ui.page("WP Mail — review and send attachments", body)
     except HTTPException as exc:

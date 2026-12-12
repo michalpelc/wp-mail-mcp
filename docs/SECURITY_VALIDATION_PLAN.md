@@ -9,3 +9,7 @@ This change adds full MCP input schema and annotation comparison, competing appr
 - Extend fault injection to uncertain SMTP and provider failures; review diagnostics and correlation design.
 - Review approval modes and migration before changing runtime behavior.
 - Independently review security findings and run separate real provider acceptance only with owner authorization.
+
+## Explicit send policy candidate
+
+New installs remain read-only by default. Existing opt-in deployments with the legacy enable flag and a valid signing key retain one-click behavior when WP_SEND_MODE is unset. An explicit READ_ONLY or invalid value disables sending even if the old flag is true. REVIEW_AND_SEND requires a separate browser confirmation for plain or attachment messages, while ONE_CLICK_SEND preserves existing behavior. Both sending modes also require the original enable flag and signing key. The attachment review page displays escaped draft data and attachment hashes, requires an active owner session, issues a separate one-use session/draft-bound proof, and reuses the established final claim, verification, SMTP and Sent-copy path. No new MCP tool or mailbox permission. The full in-service diagnostic suite for REVIEW_AND_SEND still needs characterization; no production compatibility claim is made.

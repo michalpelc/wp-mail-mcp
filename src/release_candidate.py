@@ -150,7 +150,7 @@ async def read_only_connection_result():
     A read-only pass never substitutes for the full delivery-enabled suite.
     """
     configuration={"legacy_smtp_disabled":os.getenv("WP_SEND_ENABLED")!="true",
-                   "owner_approved_smtp_disabled":os.getenv("WP_OWNER_APPROVED_SEND_ENABLED")!="true"}
+                   "owner_approved_smtp_disabled":not sending.enabled()}
     groups={"read_only_configuration":{"checks":configuration,"passed":sum(configuration.values()),"total":len(configuration)}}
     try:
         session_checks=await run_in_threadpool(sessions.selftest)
@@ -252,6 +252,8 @@ def register(app,authorize):
         p=query.get("params",{}) if isinstance(query,dict) else {}
         if isinstance(query,dict) and query.get("method")=="tools/call" and isinstance(p,dict) and p.get("name") in ("prepare_send","prepare_send_with_files") and response.status_code==200:
             import attachment_review
+            import send_policy
+            if not send_policy.manual_review():return response
             env,content,data=response_data(response)
             if isinstance(data,dict) and data.get("status")=="awaiting_owner_approval":
                 content["text"]=json.dumps(attachment_review.adapt(data),ensure_ascii=False,separators=(",",":"))
