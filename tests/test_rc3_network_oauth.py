@@ -185,7 +185,10 @@ def test_pinned_tls_real_local_certificate(tmp_path,cert_host,accept):
         def do_GET(self):
             observed.append(('host',self.headers['Host']));self.send_response(200);self.send_header('Content-Length','2');self.end_headers();self.wfile.write(b'ok')
     server=HTTPServer(('127.0.0.1',0),Handler)
-    ctx=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);ctx.load_cert_chain(crt,pem);ctx.set_servername_callback(lambda sock,name,context:observed.append(('sni',name)))
+    ctx=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    ctx.minimum_version=ssl.TLSVersion.TLSv1_2
+    ctx.load_cert_chain(crt,pem)
+    ctx.set_servername_callback(lambda sock,name,context:observed.append(('sni',name)))
     server.socket=ctx.wrap_socket(server.socket,server_side=True)
     thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
     try:
