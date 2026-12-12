@@ -10,7 +10,8 @@ The published v1.0.0 remains the stable runtime. The following milestones are pr
 - [x] Pin Actions to commit SHAs; use read-only repository permissions and no production credentials.
 - [x] Avoid duplicate CodeQL configurations; preserve existing default setup.
 - [x] Maintainer confirmed secret scanning, push protection and default CodeQL setup enabled (2026-12-12).
-- [ ] Review open CodeQL and secret scanning findings; privately triage findings.
+- [x] Reviewed maintainer-provided open alert results: Secret Scanning zero; CodeQL one test-only TLS finding. Explicit TLS 1.2 minimum added; see [baseline](CI_BASELINE.md).
+- [ ] Verify fresh CodeQL result and disposition of the outstanding test finding; no scanner suppression.
 - [x] Private vulnerability reporting enabled by maintainer; documented channel and verified oauth2 topic.
 - [x] Verified active main ruleset 29380340 requires regression and advisories, strict up-to-date policy, no bypass actors; pre-existing deletion and force-push protection retained.
 - [x] Inspected Vercel environment target metadata without decrypting secrets: only public origin configuration also targeted Preview, no production credential targets identified there. No live preview acceptance claimed.
