@@ -1,15 +1,18 @@
-"""Real browser engines, synthetic HTTPS origin routed into ASGI (no real SMTP).
-Browser requests supply their own Fetch Metadata; the harness does not forge it.
-This is not a real ChatGPT client or live TLS/provider acceptance test.
+"""Browser engines over a real loopback TLS connection to synthetic ASGI.
+No interception of browser requests or forged Fetch Metadata. Provider calls
+are fixtures. This is not a real ChatGPT client or deployed TLS acceptance.
 """
 import asyncio
 import html
 import os
-from urllib.parse import urlsplit
+import socket
+import subprocess
 
 import httpx
 import pytest
+import uvicorn
 from playwright.async_api import async_playwright
+from starlette.responses import HTMLResponse
 
 import app
 import mail_oauth_v05 as auth
@@ -18,82 +21,116 @@ import large_attachment_send as large
 from test_rc7_approval_e2e import world, COOKIE, prepare
 
 
+@pytest.fixture
+def tls_files(tmp_path):
+    cert, key = tmp_path / "cert.pem", tmp_path / "key.pem"
+    subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes",
+                    "-days", "1", "-subj", "/CN=127.0.0.1",
+                    "-addext", "subjectAltName=IP:127.0.0.1",
+                    "-keyout", str(key), "-out", str(cert)],
+                   check=True, capture_output=True, timeout=15)
+    return cert, key
+
+
 @pytest.mark.parametrize("scenario", ["click", "iframe", "tampered"])
-def test_real_browser_approval_boundary(world, scenario):
+def test_real_browser_approval_boundary(world, scenario, tls_files, monkeypatch):
     _, smtp, copies, _ = world
     engine = os.environ.get("BROWSER_ENGINE", "chromium")
 
     async def run():
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app.app),
-                base_url=auth.BASE) as client:
-            draft = await prepare(client, "mixed")
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
+            listener.bind(("127.0.0.1", 0))
+            listener.listen(128)
+            listener.setblocking(False)
+            port = listener.getsockname()[1]
+            # Test-only override after startup; production public-origin validation is unchanged.
+            origin = f"https://127.0.0.1:{port}"
+            monkeypatch.setattr(auth, "BASE", origin)
+            monkeypatch.setattr(auth, "HOST", "127.0.0.1")
+            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app.app),
+                    base_url=origin) as client:
+                draft = await prepare(client, "mixed")
             url = draft["direct_send_url"]
+            assert url.startswith(origin + large.PATH + "#")
             if scenario == "tampered":
                 url = url[:-1] + ("0" if url[-1] != "0" else "1")
+            link = html.escape(url, quote=True)
             observed = []
-            async with async_playwright() as pw:
-                instance = await getattr(pw, engine).launch()
-                try:
-                    context = await instance.new_context(service_workers="block")
-                    await context.add_cookies([{"name": browser.COOKIE, "value": COOKIE,
-                        "url": auth.BASE, "secure": True, "httpOnly": True}])
-                    async def bridge(route):
-                        request = route.request
-                        if urlsplit(request.url).netloc != urlsplit(auth.BASE).netloc:
-                            await route.abort()
-                            return
-                        if urlsplit(request.url).path == "/fixture":
-                            link = html.escape(url, quote=True)
-                            body = '<iframe src="' + link + '"></iframe>' if scenario == "iframe" else '<a id="send" href="' + link + '">Send</a>'
-                            await route.fulfill(status=200, content_type="text/html", body=body)
-                            return
-                        if urlsplit(request.url).path != large.PATH:
-                            await route.fulfill(status=404, body="synthetic fixture only")
-                            return
-                        headers = await request.all_headers()
-                        response = await client.request(request.method, request.url,
-                            headers=headers, content=request.post_data_buffer)
-                        observed.append((request.method, headers, response.status_code))
-                        print("metadata", engine, scenario, request.method,
-                              {k: headers.get(k) for k in ("sec-fetch-user", "sec-fetch-site", "sec-fetch-mode", "sec-fetch-dest")},
-                              "cookie_present", bool(headers.get("cookie")), "status", response.status_code)
-                        clean = {k: v for k, v in response.headers.items()
-                                 if k.lower() not in ("content-length", "content-encoding", "transfer-encoding")}
-                        await route.fulfill(status=response.status_code, headers=clean, body=response.content)
-                    await context.route("**/*", bridge)
-                    page = await context.new_page()
-                    await page.goto(auth.BASE + "/fixture")
-                    if scenario != "iframe":
-                        await page.locator("#send").click()
-                        await page.locator("#status").wait_for()
-                    # Wait for the browser to process the same-origin fetch or the safe denial.
-                    for _ in range(100):
-                        if any(method == "POST" for method, _, _ in observed):
-                            break
-                        if (scenario == "iframe" and any(m == "GET" for m, _, _ in observed)) or (scenario != "iframe" and
-                                "No message sent" in await page.locator("#status").inner_text()):
-                            break
-                        await asyncio.sleep(.05)
-                    posts = [(headers, status) for method, headers, status in observed if method == "POST"]
-                    if scenario == "click":
-                        assert len(posts) <= 1
-                        if posts and posts[0][1] == 200:
-                            assert posts[0][0].get("sec-fetch-site") == "same-origin"
-                            assert len(smtp) == len(copies) == 1
+
+            async def fixture_server(scope, receive, send):
+                if scope["type"] == "http" and scope["path"] == "/fixture":
+                    body = ('<iframe src="' + link + '"></iframe>' if scenario == "iframe"
+                            else '<a id="send" href="' + link + '">Send</a>')
+                    await HTMLResponse(body, headers={"Cache-Control": "no-store"})(scope, receive, send)
+                    return
+                if scope["type"] != "http" or scope["path"] != large.PATH:
+                    await HTMLResponse("synthetic fixture only", status_code=404)(scope, receive, send)
+                    return
+                headers = {k.decode("ascii"): v.decode("latin1") for k, v in scope["headers"]}
+                metadata = {k: headers.get(k) for k in
+                            ("sec-fetch-user", "sec-fetch-site", "sec-fetch-mode", "sec-fetch-dest")}
+                async def observe(message):
+                    if message["type"] == "http.response.start":
+                        observed.append((scope["method"], metadata, message["status"]))
+                        print("metadata", engine, scenario, scope["method"], metadata,
+                              "cookie_present", bool(headers.get("cookie")), "status", message["status"])
+                    await send(message)
+                await app.app(scope, receive, observe)
+
+            cert, key = tls_files
+            config = uvicorn.Config(fixture_server, host="127.0.0.1", port=port, lifespan="off",
+                    ssl_certfile=str(cert), ssl_keyfile=str(key), access_log=False, log_level="warning")
+            server = uvicorn.Server(config)
+            server_task = asyncio.create_task(server.serve(sockets=[listener]))
+            try:
+                for _ in range(100):
+                    if server.started:
+                        break
+                    if server_task.done():
+                        await server_task
+                    await asyncio.sleep(.05)
+                assert server.started, "Loopback TLS fixture failed to start"
+                async with async_playwright() as pw:
+                    instance = await getattr(pw, engine).launch()
+                    try:
+                        context = await instance.new_context(ignore_https_errors=True, service_workers="block")
+                        await context.add_cookies([{"name": browser.COOKIE, "value": COOKIE,
+                            "url": origin, "secure": True, "httpOnly": True}])
+                        page = await context.new_page()
+                        await page.goto(origin + "/fixture")
+                        if scenario != "iframe":
+                            await page.locator("#send").click()
+                            await page.locator("#status").wait_for()
+                            for _ in range(100):
+                                if any(method == "POST" for method, _, _ in observed):
+                                    break
+                                if "No message sent" in await page.locator("#status").inner_text():
+                                    break
+                                await asyncio.sleep(.05)
                         else:
-                            # Engines lacking the required browser metadata must fail closed.
+                            await asyncio.sleep(.3)
+                        posts = [(metadata, status) for method, metadata, status in observed if method == "POST"]
+                        assert any(method == "GET" for method, _, _ in observed)
+                        if scenario == "click":
+                            assert len(posts) <= 1
+                            if posts and posts[0][1] == 200:
+                                assert posts[0][0]["sec-fetch-site"] == "same-origin"
+                                assert len(smtp) == len(copies) == 1
+                            else:
+                                assert not smtp and not copies
+                                if engine in ("chromium", "firefox"):
+                                    pytest.fail("Explicit approval not completed: " + await page.locator("#status").inner_text())
+                                print("Browser safely refused approval; compatibility not established:", engine)
+                        else:
                             assert not smtp and not copies
-                            if engine == "chromium":
-                                pytest.fail("Chromium did not complete explicit owner click: " + await page.locator("#status").inner_text())
-                            print("Browser safely refused approval; compatibility not established:", engine)
-                    else:
-                        assert not smtp and not copies
-                        if scenario == "iframe":
-                            assert not posts
-                            assert any(m == "GET" for m, _, _ in observed)
-                        elif posts:
-                            assert posts[0][1] != 200
-                    print(engine, scenario, [(m, s) for m, _, s in observed])
-                finally:
-                    await instance.close()
+                            if scenario == "iframe":
+                                assert not posts
+                            elif posts:
+                                assert posts[0][1] != 200
+                        print(engine, scenario, [(m, s) for m, _, s in observed])
+                    finally:
+                        await instance.close()
+            finally:
+                server.should_exit = True
+                await asyncio.wait_for(server_task, timeout=10)
     asyncio.run(run())
