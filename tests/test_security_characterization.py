@@ -118,3 +118,61 @@ def test_uncertain_smtp_is_never_retried(world, monkeypatch):
             assert repeat.status_code in (403, 410)
             assert len(attempts) == 1 and not smtp and not copies
     asyncio.run(run())
+
+
+@pytest.mark.parametrize("scenario", ["accept", "partial", "uncertain", "tampered", "cross_origin", "missing_metadata"])
+def test_plain_direct_approval_and_replay(world, monkeypatch, scenario):
+    import re
+    from functools import partial
+    import owner_send as sending
+    import owner_send_once as once
+    attempts = []
+    def transport(record):
+        attempts.append(record["draft"])
+        if scenario == "uncertain":
+            raise TimeoutError("synthetic transport uncertainty")
+        return 1 if scenario == "partial" else 0
+    monkeypatch.setattr(once, "redeem", partial(once.redeem,
+        deliver=partial(sending.send_once, transport=transport)))
+    # Fail closed if a path unexpectedly attempts actual SMTP.
+    monkeypatch.setattr(sending.smtplib, "SMTP_SSL", Mock(side_effect=AssertionError("unexpected SMTP")))
+    args = {"to": ["receiver@example.invalid"], "subject": "Synthetic plain approval",
+            "body": "Exact approved body"}
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app.app),
+                base_url=auth.BASE, cookies={browser.COOKIE: COOKIE}) as client:
+            draft = await rpc(client, "prepare_send", args)
+            assert draft["status"] == "awaiting_owner_approval"
+            assert draft["message_sent"] is False
+            token = urlsplit(draft["direct_send_url"]).fragment
+            async def click_proof():
+                r = await client.get(once.DIRECT_PATH, headers={"sec-fetch-user": "?1",
+                    "sec-fetch-mode": "navigate", "sec-fetch-dest": "document"})
+                assert r.status_code == 200
+                return re.search(r"const proof = '([A-Za-z0-9_-]{43})'", r.text).group(1)
+            p = await click_proof()
+            assert not attempts
+            headers = {"origin": auth.BASE, "sec-fetch-site": "same-origin"}
+            if scenario == "tampered":
+                token = token[:-1] + ("0" if token[-1] != "0" else "1")
+            if scenario == "cross_origin":
+                headers["origin"] = "https://foreign.example.invalid"
+            if scenario == "missing_metadata":
+                headers.pop("sec-fetch-site")
+            r = await client.post(once.DIRECT_PATH, data={"sealed": token, "proof": p}, headers=headers)
+            if scenario in ("tampered", "cross_origin", "missing_metadata"):
+                assert r.status_code == 403
+                assert not attempts
+            else:
+                assert r.status_code == (200 if scenario == "accept" else 502)
+                assert len(attempts) == 1
+                assert attempts[0]["body"] == args["body"] and attempts[0]["to"] == args["to"]
+                r2 = await client.post(once.DIRECT_PATH,
+                    data={"sealed": token, "proof": await click_proof()}, headers=headers)
+                assert r2.status_code in (403, 410)
+                assert len(attempts) == 1
+                state = sending.status({"draft": draft["preview"], "confirmation_token": draft["confirmation_token"]})
+                assert state["status"] == {"accept": "accepted_by_smtp", "partial": "partially_accepted_by_smtp",
+                    "uncertain": "delivery_uncertain"}[scenario]
+                assert state["message_sent"] is (True if scenario == "accept" else None)
+    asyncio.run(run())
