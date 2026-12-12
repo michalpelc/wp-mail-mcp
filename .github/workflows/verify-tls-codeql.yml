@@ -1,0 +1,60 @@
+name: TLS fixture CodeQL verification
+on:
+  push:
+    branches: ['verification/tls-codeql']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3
+        with:
+          languages: python
+          build-mode: none
+      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3
+        with:
+          upload: never
+          upload-database: false
+          output: codeql-results
+      - name: Review only the TLS fixture rule and aggregate results
+        run: |
+          python3 - <<'PY'
+          import json
+          from collections import Counter
+          from pathlib import Path
+          reports = list(Path("codeql-results").glob("*.sarif"))
+          if not reports:
+              raise SystemExit("Missing SARIF output")
+          count = Counter()
+          target = []
+          python_runs = 0
+          for report in reports:
+              for run in json.loads(report.read_text())["runs"]:
+                  if not any(r.get("id","").startswith("py/") for r in run["tool"]["driver"].get("rules",[])):
+                      continue
+                  python_runs += 1
+                  for result in run.get("results",[]):
+                      rule = result.get("ruleId","")
+                      if not rule.startswith("py/"):
+                          continue
+                      count[rule] += 1
+                      for loc in result.get("locations",[]):
+                          p = loc.get("physicalLocation",{})
+                          uri = p.get("artifactLocation",{}).get("uri","")
+                          if rule == "py/insecure-protocol" and uri.endswith("tests/test_rc3_network_oauth.py"):
+                              target.append(p.get("region",{}).get("startLine"))
+          if not python_runs:
+              raise SystemExit("No Python CodeQL run found")
+          print("Python SARIF runs:", python_runs)
+          print("Python results total:", sum(count.values()))
+          print("TLS fixture insecure-protocol result count:", len(target))
+          if target:
+              print("Fixture result lines:", target)
+              raise SystemExit("TLS fixture alert remains")
+          PY
