@@ -16,6 +16,7 @@ import time
 from email import policy
 from email.parser import BytesHeaderParser
 from email.utils import getaddresses
+import mcp_route
 from fastapi import Request
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
@@ -334,23 +335,14 @@ def register(app,authorize,stable):
         result["sent_archive_browser_paths"]=paths
         return result
     large.selftest=diagnostics
-    routes=[r for r in app.router.routes if getattr(r,"path",None)=="/mcp-mail"]
-    if len(routes)!=1:raise RuntimeError("Unexpected MCP route")
-    endpoint=routes[0].endpoint;app.router.routes.remove(routes[0])
+    endpoint = mcp_route.detach(app)
     async def mcp(request:Request):
         if request.method!="POST":return await endpoint(request)
         if not auth.check_token(request):return auth.auth_error()
         try:
             raw=await auth.bounded(request,250000);query=json.loads(raw)
         except (ValueError,UnicodeError):return mail.rpc_error(None,-32700,"Invalid JSON")
-        received=False
-        async def receive():
-            nonlocal received
-            if not received:
-                received=True
-                return {"type":"http.request","body":raw,"more_body":False}
-            return {"type":"http.disconnect"}
-        response=await endpoint(Request(request.scope,receive))
+        response=await endpoint(mcp_route.replay(request.scope, raw))
         if not isinstance(query,dict) or query.get("method")!="tools/call" or response.status_code!=200:return response
         params=query.get("params",{})
         if not isinstance(params,dict) or params.get("name") not in ("send_message","file_send_status"):return response
@@ -365,4 +357,4 @@ def register(app,authorize,stable):
             content["text"]=json.dumps(data,ensure_ascii=False,separators=(",",":"))
             return JSONResponse(envelope)
         except (ValueError,KeyError,TypeError,AttributeError):return response
-    app.add_api_route("/mcp-mail",mcp,methods=["POST","GET","DELETE"],include_in_schema=False)
+    mcp_route.attach(app, mcp)

@@ -6,6 +6,7 @@ import ast,hashlib,json,re,os
 from pathlib import Path
 from datetime import date,datetime,timedelta
 from zoneinfo import ZoneInfo
+import mcp_route
 from fastapi import HTTPException,Request
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
@@ -93,13 +94,7 @@ async def rpc_request(endpoint,request,method,params=None):
     query={"jsonrpc":"2.0","id":"release-readiness","method":method}
     if params is not None:query["params"]=params
     raw=json.dumps(query,separators=(",",":")).encode()
-    received=False
-    async def receive():
-        nonlocal received
-        if not received:
-            received=True;return {"type":"http.request","body":raw,"more_body":False}
-        return {"type":"http.disconnect"}
-    r=await endpoint(Request(request.scope,receive))
+    r=await endpoint(mcp_route.replay(request.scope, raw))
     if r.status_code!=200:raise HTTPException(503,"MCP diagnostic request failed")
     data=json.loads(r.body)
     if "error" in data or data.get("result",{}).get("isError"):raise HTTPException(503,"MCP diagnostic response rejected")
@@ -206,21 +201,13 @@ def register(app,authorize):
         r["release_readiness_tests"]=extra
         return r
     large.selftest=diagnostics
-    routes=[r for r in app.router.routes if getattr(r,"path",None)=="/mcp-mail"]
-    if len(routes)!=1:raise RuntimeError("Unexpected MCP route")
-    endpoint=routes[0].endpoint;app.router.routes.remove(routes[0])
+    endpoint = mcp_route.detach(app)
     async def mcp(request:Request):
         if request.method!="POST":return await endpoint(request)
         if not auth.check_token(request):return auth.auth_error()
         try:raw=await auth.bounded(request,250000);query=json.loads(raw)
         except (ValueError,UnicodeError):return mail.rpc_error(None,-32700,"Invalid JSON")
-        received=False
-        async def receive():
-            nonlocal received
-            if not received:
-                received=True;return {"type":"http.request","body":raw,"more_body":False}
-            return {"type":"http.disconnect"}
-        response=await endpoint(Request(request.scope,receive))
+        response=await endpoint(mcp_route.replay(request.scope, raw))
         if not isinstance(query,dict) or query.get("method")!="tools/call" or response.status_code!=200:return response
         p=query.get("params",{})
         if not isinstance(p,dict) or p.get("name")!="backend_connection_test":return response
@@ -234,4 +221,4 @@ def register(app,authorize):
             content["text"]=json.dumps(result,ensure_ascii=False,separators=(",",":"))
             return JSONResponse(env)
         except (ValueError,KeyError,TypeError,AttributeError):return response
-    app.add_api_route("/mcp-mail",mcp,methods=["POST","GET","DELETE"],include_in_schema=False)
+    mcp_route.attach(app, mcp)

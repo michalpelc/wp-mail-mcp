@@ -1,5 +1,6 @@
 """WP Mail v0.6.9 — bounded streaming and dynamic attachment size limits."""
 import json
+import mcp_route
 from fastapi import HTTPException, Request
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
@@ -22,9 +23,7 @@ def register(app,authorize):
     async def redeem(request:Request):return await large.redeem(request)
     app.add_api_route(large.PATH,landing,methods=["GET"],include_in_schema=False)
     app.add_api_route(large.PATH,redeem,methods=["POST"],include_in_schema=False)
-    routes=[r for r in app.router.routes if getattr(r,"path",None)=="/mcp-mail"]
-    if len(routes)!=1:raise RuntimeError("Unexpected MCP route")
-    endpoint=routes[0].endpoint;app.router.routes.remove(routes[0])
+    endpoint = mcp_route.detach(app)
 
     async def mcp(request:Request):
         if request.method!="POST":return await endpoint(request)
@@ -41,18 +40,11 @@ def register(app,authorize):
                     return mail.rpc(query["id"],mail.text_result(result))
                 except HTTPException as exc:return mail.rpc(query["id"],mail.text_result({"status":"rejected","http_status":exc.status_code,"message":str(exc.detail)},True))
                 except Exception:return mail.rpc(query["id"],mail.text_result({"status":"unavailable","message":"Attachment service unavailable; no message sent by MCP."},True))
-        received=False
-        async def receive():
-            nonlocal received
-            if not received:
-                received=True
-                return {"type":"http.request","body":raw,"more_body":False}
-            return {"type":"http.disconnect"}
         params=query.get("params",{}) if isinstance(query,dict) else {}
         diagnostic=isinstance(params,dict) and isinstance(query,dict) and query.get("method")=="tools/call" and params.get("name")=="connection_test"
         scope=large.DIAGNOSTIC_SCOPE.set(auth.token()[:10]) if diagnostic else None
         try:
-            response=await endpoint(Request(request.scope,receive))
+            response=await endpoint(mcp_route.replay(request.scope, raw))
             if not isinstance(query,dict) or response.status_code!=200:return response
             if query.get("method")=="tools/list":
                 try:
@@ -71,4 +63,4 @@ def register(app,authorize):
             except Exception as exc:return mail.rpc(query.get("id"),mail.text_result({"status":"large_attachment_test_failed","error_type":type(exc).__name__},True))
         finally:
             if scope is not None:large.DIAGNOSTIC_SCOPE.reset(scope)
-    app.add_api_route("/mcp-mail",mcp,methods=["POST","GET","DELETE"],include_in_schema=False)
+    mcp_route.attach(app, mcp)

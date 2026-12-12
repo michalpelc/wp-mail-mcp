@@ -13,6 +13,7 @@ import hmac
 import json
 import re
 import time
+import mcp_route
 from fastapi import HTTPException, Request
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
@@ -260,9 +261,7 @@ def register(app,authorize,stable):
         result["unified_attachment_tests"]=extra
         return result
     large.selftest=diagnostic
-    routes=[r for r in app.router.routes if getattr(r,"path",None)=="/mcp-mail"]
-    if len(routes)!=1:raise RuntimeError("Unexpected MCP route")
-    endpoint=routes[0].endpoint;app.router.routes.remove(routes[0])
+    endpoint = mcp_route.detach(app)
     async def mcp(request:Request):
         if request.method!="POST":return await endpoint(request)
         if not auth.check_token(request):return auth.auth_error()
@@ -280,12 +279,7 @@ def register(app,authorize,stable):
                     return mail.rpc(query["id"],mail.text_result(result))
                 except HTTPException as e:return mail.rpc(query["id"],mail.text_result({"status":"rejected","http_status":e.status_code,"message":str(e.detail)},True))
                 except Exception:return mail.rpc(query["id"],mail.text_result({"status":"unavailable","message":"Unified attachment preparation unavailable; no message sent"},True))
-        received=False
-        async def receive():
-            nonlocal received
-            if not received:received=True;return {"type":"http.request","body":raw,"more_body":False}
-            return {"type":"http.disconnect"}
-        response=await endpoint(Request(request.scope,receive))
+        response=await endpoint(mcp_route.replay(request.scope, raw))
         if not isinstance(query,dict) or query.get("method")!="tools/list" or response.status_code!=200:return response
         try:
             env=json.loads(response.body);tools=env["result"]["tools"]
@@ -298,4 +292,4 @@ def register(app,authorize,stable):
             native["description"]+=" Optionally include existing WP attachment references; total count across WP and ChatGPT is 20. Use file_send_status."
             return JSONResponse(env)
         except (ValueError,KeyError,TypeError,AttributeError,StopIteration):return response
-    app.add_api_route("/mcp-mail",mcp,methods=["POST","GET","DELETE"],include_in_schema=False)
+    mcp_route.attach(app, mcp)

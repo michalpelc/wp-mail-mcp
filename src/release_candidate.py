@@ -9,6 +9,7 @@ import asyncio
 import json
 import os
 import time
+import mcp_route
 from fastapi import HTTPException, Request
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
@@ -57,14 +58,7 @@ def transient_response(response):
 
 async def invoke_read(endpoint,scope,raw,retry,clock=time.monotonic,sleep=asyncio.sleep,operation=None):
     async def call():
-        received=False
-        async def receive():
-            nonlocal received
-            if not received:
-                received=True
-                return {"type":"http.request","body":raw,"more_body":False}
-            return {"type":"http.disconnect"}
-        return await endpoint(Request(scope,receive))
+        return await endpoint(mcp_route.replay(scope, raw))
 
     # Non-allowlisted tools, particularly approvals and writes, keep their
     # original single-attempt behavior, without read cancellation or retry.
@@ -227,9 +221,7 @@ def register(app,authorize):
         r["rc_read_transport_tests"]=extra
         return r
     large.selftest=diagnostics
-    routes=[r for r in app.router.routes if getattr(r,"path",None)=="/mcp-mail"]
-    if len(routes)!=1:raise RuntimeError("Unexpected MCP route")
-    endpoint=routes[0].endpoint;app.router.routes.remove(routes[0])
+    endpoint = mcp_route.detach(app)
 
     async def mcp_inner(request:Request):
         if request.method!="POST":return await endpoint(request)
@@ -304,7 +296,7 @@ def register(app,authorize):
         with auth.request_auth_scope(request):
             return await mcp_inner(request)
 
-    app.add_api_route("/mcp-mail",mcp,methods=["POST","GET","DELETE"],include_in_schema=False)
+    mcp_route.attach(app, mcp)
     import attachment_review
     app.add_api_route(attachment_review.PATH,attachment_review.landing,methods=["GET"],include_in_schema=False)
     app.add_api_route(attachment_review.PATH,attachment_review.show,methods=["POST"],include_in_schema=False)
