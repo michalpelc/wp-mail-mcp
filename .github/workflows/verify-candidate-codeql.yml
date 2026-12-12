@@ -1,0 +1,64 @@
+name: Security candidate CodeQL verification
+on:
+  push:
+    branches: ['verification/v1.1.0-codeql']
+  workflow_dispatch:
+permissions:
+  contents: read
+  security-events: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3
+        with:
+          languages: python
+          build-mode: none
+      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3
+        with:
+          upload: never
+          upload-database: false
+          output: codeql-results
+      - name: Review all Python security results
+        run: |
+          python3 - <<'PY'
+          import json
+          from collections import Counter
+          from pathlib import Path
+          report = Path("codeql-results/python.sarif")
+          if not report.is_file():
+              raise SystemExit("Missing Python SARIF output")
+          runs = json.loads(report.read_text())["runs"]
+          if not runs:
+              raise SystemExit("Missing CodeQL run")
+          count = Counter()
+          target = []
+          for run in runs:
+              tool = run["tool"]["driver"]
+              if "codeql" not in tool.get("name", "").lower():
+                  raise SystemExit("Unexpected SARIF producer")
+              if any(i.get("executionSuccessful") is False for i in run.get("invocations", [])):
+                  raise SystemExit("Unsuccessful SARIF invocation")
+              results = run.get("results")
+              if not isinstance(results, list):
+                  raise SystemExit("Missing SARIF results array")
+              for result in results:
+                  rule = result.get("ruleId", "")
+                  if not rule:
+                      raise SystemExit("Result missing rule ID")
+                  count[rule] += 1
+                  for loc in result.get("locations", []):
+                      p = loc.get("physicalLocation", {})
+                      uri = p.get("artifactLocation", {}).get("uri", "")
+                      if rule == "py/insecure-protocol" and uri.endswith("tests/test_rc3_network_oauth.py"):
+                          target.append(p.get("region", {}).get("startLine"))
+          print("Python SARIF runs:", len(runs))
+          print("Results by rule:", dict(sorted(count.items())))
+          print("TLS fixture insecure-protocol result count:", len(target))
+          if count:
+              raise SystemExit("Python CodeQL results require review")
+          PY
